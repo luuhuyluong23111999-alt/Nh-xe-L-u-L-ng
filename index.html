@@ -275,13 +275,36 @@ function formatDateVN(isoDate){
 function buildTelegramMessage(o){
  const fromAddr=[o.fromCommune,o.fromDistrict,o.fromProvince].filter(Boolean).join('/')+(o.fromAddress?` (${o.fromAddress})`:'');
  const toAddr=[o.toCommune,o.toDistrict,o.toProvince].filter(Boolean).join('/')+(o.toAddress?` (${o.toAddress})`:'');
- return [
+ const lines=[
   `${o.time}  ${formatDateVN(o.date)}`,
   `Địa chỉ đón : ${fromAddr}`,
   `Địa chỉ trả :${toAddr}`,
   `Số điện thoại: ${o.phone}`,
   `Ghi chú thêm: ${o.note||''}`
- ].join('\n');
+ ];
+ if(o.currentLat && o.currentLng){
+  lines.push(`Vị trí hiện tại: https://www.google.com/maps?q=${encodeURIComponent(o.currentLat+','+o.currentLng)}`);
+ }
+ return lines.join('\n');
+}
+function buildCancelTelegramMessage(code,phone,o){
+ const lines=[
+  '❌ KHÁCH HỦY CHUYẾN',
+  `Mã chuyến: ${code}`,
+  `Số điện thoại: ${phone}`
+ ];
+ if(o){
+  const fromAddr=[o.fromCommune,o.fromDistrict,o.fromProvince].filter(Boolean).join('/')+(o.fromAddress?` (${o.fromAddress})`:'');
+  const toAddr=[o.toCommune,o.toDistrict,o.toProvince].filter(Boolean).join('/')+(o.toAddress?` (${o.toAddress})`:'');
+  if(o.name) lines.push(`Khách hàng: ${o.name}`);
+  if(o.time||o.date) lines.push(`Thời gian đón: ${[o.time,formatDateVN(o.date)].filter(Boolean).join('  ')}`);
+  if(fromAddr) lines.push(`Địa chỉ đón: ${fromAddr}`);
+  if(toAddr) lines.push(`Địa chỉ trả: ${toAddr}`);
+  if(o.service) lines.push(`Dịch vụ: ${o.service}`);
+  if(o.price) lines.push(`Giá chuyến: ${o.price}`);
+ }
+ lines.push(`Thời gian hủy: ${new Date().toLocaleString('vi-VN')}`);
+ return lines.join('\n');
 }
 // CẤU HÌNH FIREBASE: điền thông tin Web App trong Firebase Console → Project settings → Your apps.
 const FIREBASE_CONFIG = {
@@ -563,7 +586,7 @@ $('bookingForm').addEventListener('submit',async e=>{
  const msg=`Đã tiếp nhận yêu cầu đặt xe. Mã chuyến: ${order.code}. Trạng thái: ${order.status}. Giá chuyến: ${order.price}.`;
  showStatus($('formStatus'),msg+(cloudSaved?' • ĐÃ LƯU TRÊN HỆ THỐNG, ADMIN CÓ THỂ XEM Ở MỌI MÁY':` • ${cloudError}; hiện chỉ lưu tạm trên thiết bị này`)+(telegramSent?' • ĐÃ GỬI THÔNG BÁO TELEGRAM':' • TELEGRAM: '+telegramError),(cloudSaved||telegramSent)?'ok':'wait');
  // Không tự mở Zalo hoặc chuyển khách sang ứng dụng khác khi gửi đơn.
- $('bookingForm').reset();
+ $('bookingForm').reset();$('currentLat').value='';$('currentLng').value='';
  ['from','to'].forEach(side=>{ $(side+'District').disabled=true;$(side+'Commune').disabled=true;fillSelect($(side+'District'),[],'Chọn tỉnh trước');fillSelect($(side+'Commune'),[],'Chọn huyện trước'); });
  $('locationStatus').textContent='Bấm nút và cho phép trình duyệt truy cập vị trí. Tọa độ sẽ được gửi kèm đơn để tài xế mở trên Google Maps.';
  updatePrice();
@@ -574,11 +597,25 @@ $('cancelForm').addEventListener('submit',async e=>{
  const arr=getBookings(),i=arr.findIndex(x=>x.code.toUpperCase()===code&&x.phone.replace(/\s/g,'')===phone);
  if(i<0 && !firebaseConfigured){showStatus($('cancelStatus'),'Không tìm thấy chuyến trên thiết bị này.','err');return}
  try {
+  const cancelledAt=new Date().toISOString();
   if(firebaseConfigured){
-   await fbDb.collection('bookings').doc(code).update({status:'Đã hủy',cancelled:new Date().toISOString(),cancelPhoneAttempt:phone});
+   await fbDb.collection('bookings').doc(code).update({status:'Đã hủy',cancelled:cancelledAt,cancelPhoneAttempt:phone});
   }
-  if(i>=0){arr[i].status='Đã hủy';arr[i].cancelled=new Date().toISOString();saveBookings(arr);}
-  showStatus($('cancelStatus'),'Đã ghi nhận yêu cầu hủy chuyến. Thông tin đặt xe vẫn được lưu trong lịch sử.','ok');
+  const order=i>=0?arr[i]:null;
+  if(order){order.status='Đã hủy';order.cancelled=cancelledAt;saveBookings(arr);}
+  let telegramSent=false, telegramError='';
+  try {
+   const tgUrl=`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+   const tg=await fetch(tgUrl,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text:buildCancelTelegramMessage(code,phone,order)})
+   });
+   const result=await tg.json().catch(()=>({}));
+   if(!tg.ok || result.ok!==true) throw new Error(result.description||result.error||'Máy chủ Telegram chưa nhận được thông báo hủy');
+   telegramSent=true;
+  } catch(tgErr){ telegramError=tgErr.message||'Không gửi được Telegram'; }
+  showStatus($('cancelStatus'),'Đã ghi nhận yêu cầu hủy chuyến. Thông tin đặt xe vẫn được lưu trong lịch sử.'+(telegramSent?' • ĐÃ GỬI THÔNG BÁO TELEGRAM':' • TELEGRAM: '+telegramError),telegramSent?'ok':'wait');
  } catch(err){showStatus($('cancelStatus'),'Không xác minh được mã chuyến/số điện thoại hoặc máy chủ đang lỗi. '+(err.message||''),'err');}
 });
 async function hash(s){
