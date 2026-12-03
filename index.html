@@ -340,10 +340,12 @@ const STORE='dvx50_bookings_v1', PASS='dvx50_admin_hash_v1';
 const TELEGRAM_ENDPOINT='https://YOUR-WORKER.your-subdomain.workers.dev';
 // CẤU HÌNH FIREBASE: điền thông tin Web App trong Firebase Console → Project settings → Your apps.
 const FIREBASE_CONFIG = {
- apiKey: 'YOUR_FIREBASE_API_KEY',
- authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
- projectId: 'YOUR_PROJECT_ID',
- appId: 'YOUR_FIREBASE_APP_ID'
+ apiKey: 'AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM',
+ authDomain: 'nhaxeluuluong.firebaseapp.com',
+ projectId: 'nhaxeluuluong',
+ storageBucket: 'nhaxeluuluong.firebasestorage.app',
+ messagingSenderId: '201528606512',
+ appId: '1:201528606512:web:348a6a2d20c4327ff712f5'
 };
 let fbAuth=null, fbDb=null, firebaseConfigured=false, adminUser=null;
 try {
@@ -992,44 +994,7 @@ footer{padding:30px 16px;line-height:1.8}
  .ll-contact .ll-facebook-icon b{animation:none!important}
 }
 </style>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  const firebaseConfig = 
- {
-  apiKey: "AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM",
-  authDomain: "nhaxeluuluong.firebaseapp.com",
-  projectId: "nhaxeluuluong",
-  storageBucket: "nhaxeluuluong.firebasestorage.app",
-  messagingSenderId: "201528606512",
-  appId: "1:201528606512:web:348a6a2d20c4327ff712f5"
-}
-
-  // Khởi tạo kết nối
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  // Hàm gửi đơn lên Firebase (chống ghi đè trùng số điện thoại nhờ addDoc tự tạo ID mới)
-  window.luuDonDatXeFirebase = async function(tenKhach, soDienThoai, diemDon, diemTra, thoiGian, loaiXe) {
-    try {
-      const docRef = await addDoc(collection(db, "bookings"), {
-        customerName: tenKhach,
-        phone: soDienThoai,
-        pickupLocation: diemDon,
-        dropoffLocation: diemTra,
-        pickupTime: thoiGian,
-        carType: loaiXe || "4 chỗ",
-        status: "pending",
-        createdAt: serverTimestamp()
-      });
-      console.log("Đã lưu đơn thành công với mã:", docRef.id);
-      return true;
-    } catch (error) {
-      console.error("Lỗi lưu đơn Firebase:", error);
-      return false;
-    }
-  };
 </script>
 </body>
 </html>
