@@ -997,4 +997,113 @@ footer{padding:30px 16px;line-height:1.8}
 
 </script>
 </body>
+<script>
+  // 1. Dán URL ứng dụng web (/exec) bạn vừa sao chép vào đây
+  const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwHRXTiXCEvprA-k4aKuzbGg-X4yHPhCQrp2QdhLB2-iG6JSHw_NUFVttM_qxKOHqtG/exec";
+  
+  // 2. Điền Chat ID Telegram nhận thông báo (ví dụ ID cá nhân hoặc ID nhóm dạng -100xxxx)
+  const TELEGRAM_CHAT_ID = "DIEN_CHAT_ID_CUA_BAN_VAO_DAY";
+
+  /**
+   * Hàm gửi tin nhắn về Telegram thông qua Google Apps Script
+   */
+  async function sendToTelegram(messageText, statusElementId) {
+    const statusEl = document.getElementById(statusElementId);
+    if (statusEl) {
+      statusEl.className = "status wait";
+      statusEl.textContent = "Đang gửi thông tin đến nhà xe...";
+    }
+
+    try {
+      // Dùng text/plain để tránh lỗi CORS preflight với Google Apps Script
+      // (Apps Script vẫn đọc được nội dung JSON qua e.postData.contents)
+      const response = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: messageText
+        })
+      });
+
+      const result = await response.json();
+
+      if (result.ok) {
+        if (statusEl) {
+          statusEl.className = "status ok";
+          statusEl.textContent = "✓ Gửi yêu cầu thành công! Nhà xe Lưu Lương sẽ liên hệ xác nhận ngay.";
+        }
+        return true;
+      } else {
+        throw new Error(result.description || "Lỗi từ Telegram API");
+      }
+    } catch (error) {
+      console.error("Lỗi gửi webhook:", error);
+      if (statusEl) {
+        statusEl.className = "status err";
+        statusEl.textContent = "✕ Có lỗi khi gửi tự động. Vui lòng gọi trực tiếp 0399 679 926!";
+      }
+      return false;
+    }
+  }
+
+  // 3. Gắn sự kiện cho Form Đặt Xe (chỉnh lại ID các trường cho khớp với HTML của bạn)
+  document.addEventListener("DOMContentLoaded", () => {
+    const bookingForm = document.getElementById("bookingForm"); // ID thẻ <form> đặt xe
+    if (bookingForm) {
+      bookingForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("custName")?.value || "";
+        const phone = document.getElementById("custPhone")?.value || "";
+        const route = document.getElementById("routeSelect")?.value || "";
+        const date = document.getElementById("travelDate")?.value || "";
+        const time = document.getElementById("travelTime")?.value || "";
+        const seats = document.getElementById("seatCount")?.value || "1";
+        const pickup = document.getElementById("pickupAddr")?.value || "";
+        const dropoff = document.getElementById("dropoffAddr")?.value || "";
+        const note = document.getElementById("custNote")?.value || "Không có";
+
+        const msg = [
+          "🧧 ĐƠN ĐẶT XE MỚI - NHÀ XE LƯU LƯƠNG 🧧",
+          "--------------------------------",
+          `👤 Khách hàng: ${name}`,
+          `📞 SĐT: ${phone}`,
+          `🛣 Tuyến đường: ${route}`,
+          `📅 Ngày đi: ${date} (${time})`,
+          `💺 Số ghế/Loại xe: ${seats}`,
+          `📍 Điểm đón: ${pickup}`,
+          `🏁 Điểm trả: ${dropoff}`,
+          `📝 Ghi chú: ${note}`
+        ].join("\n");
+
+        const success = await sendToTelegram(msg, "bookingStatus");
+        if (success) bookingForm.reset();
+      });
+    }
+
+    // 4. Gắn sự kiện cho Form Hủy Chuyến (nếu có)
+    const cancelForm = document.getElementById("cancelForm");
+    if (cancelForm) {
+      cancelForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const phone = document.getElementById("cancelPhone")?.value || "";
+        const reason = document.getElementById("cancelReason")?.value || "Không nêu lý do";
+
+        const msg = [
+          "⚠️ YÊU CẦU HỦY CHUYẾN - NHÀ XE LƯU LƯƠNG",
+          "--------------------------------",
+          `📞 SĐT đặt vé: ${phone}`,
+          `📝 Lý do hủy: ${reason}`
+        ].join("\n");
+
+        const success = await sendToTelegram(msg, "cancelStatus");
+        if (success) cancelForm.reset();
+      });
+    }
+  });
+</script>
 </html>
