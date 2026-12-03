@@ -120,6 +120,44 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 @media(max-width:600px){.ll-social-float{right:12px!important;bottom:clamp(105px,16vh,155px)!important;gap:14px!important}.ll-social-btn::after{left:-24px;top:-25px;width:96px;height:96px}}
 @media(prefers-reduced-motion:reduce){.ll-social-btn::after,.ll-social-btn::before{animation:none;opacity:.65}}
 </style>
+<style>
+
+/* ===== DESKTOP / LAPTOP LAYOUT UPGRADE ===== */
+@media (min-width: 901px){
+  body{background:radial-gradient(ellipse at 50% 0%,#fff8e7 0%,#f4e8df 38%,#e9eef1 100%);}
+  .topbar{padding:16px clamp(28px,5vw,78px);min-height:78px;}
+  .brand,.ll-brand-name{font-size:clamp(21px,1.65vw,29px);letter-spacing:.075em;}
+  .toplinks{gap:12px;}
+  .toplinks a{padding:11px 18px;font-size:13px;border-radius:999px;transition:transform .22s,background .22s,box-shadow .22s;}
+  .toplinks a:hover{transform:translateY(-2px);box-shadow:0 7px 18px #ffd76a35;}
+  .hero{max-width:1500px;margin:24px auto 20px;border-radius:24px;overflow:hidden;box-shadow:0 18px 48px #3b101c24;}
+  main{width:min(1460px,calc(100% - 64px));max-width:1460px;margin:26px auto 42px;padding:0;}
+  main>.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,.85fr);align-items:start;gap:26px;}
+  .grid>.card{min-width:0;padding:clamp(26px,2.5vw,40px);border-radius:24px;box-shadow:0 16px 42px #28121b16;border:1px solid #e8d8c5;}
+  .grid>.sidecard{min-width:0;position:sticky;top:22px;padding:30px;border-radius:24px;box-shadow:0 18px 44px #2b061b2b;border:1px solid #e9c76b;}
+  .section-title{margin-bottom:24px;}
+  .section-title h2{font-size:clamp(23px,2vw,31px);}
+  .formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;}
+  .field.full{grid-column:1/-1;}
+  input,select,textarea{min-height:48px;font-size:15px;}
+  .btn{min-height:50px;padding:13px 24px;font-size:15px;}
+  .sidecard .contactline{padding:19px 0;}
+  footer{max-width:1460px;margin:0 auto;padding:34px 0 46px;}
+}
+@media (min-width: 1400px){
+  main{width:min(1500px,calc(100% - 100px));}
+  main>.grid{grid-template-columns:minmax(0,1.75fr) minmax(360px,.8fr);gap:32px;}
+  .grid>.card{padding:42px;}
+  .grid>.sidecard{padding:36px;}
+}
+@media (min-width: 601px) and (max-width: 900px){
+  main{padding:0 20px;}
+  .grid{gap:18px;}
+  .card,.sidecard{padding:22px;border-radius:20px;}
+  .formgrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+</style>
 </head>
 <body>
 <div class="tet-site-decor" aria-hidden="true">
@@ -137,7 +175,11 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
  <a class="ll-social-btn ll-facebook" href="https://www.facebook.com/share/1FTiaDR2dS/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook Nhà xe Lưu Lương" title="Facebook"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M18.2 29V17.4h3.9l.6-4.5h-4.5V10c0-1.3.4-2.2 2.3-2.2h2.4v-4c-.4-.1-1.9-.2-3.6-.2-3.6 0-6.1 2.2-6.1 6.3v3h-4v4.5h4V29z"/></svg></a>
 </div>
 <header class="topbar">
-  <div class="brand">NHÀ XE <span>LƯU LƯƠNG</span></div>
+  <div class="brand ll-brand" aria-label="Nhà xe Lưu Lương">
+    <span class="ll-brand-small">NHÀ XE</span>
+    <span class="ll-brand-name">LƯU LƯƠNG</span>
+    <span class="ll-brand-spark" aria-hidden="true">✦</span>
+  </div>
   <nav class="toplinks">
     <a href="#datxe">Đặt xe</a><a href="#huy">Hủy chuyến</a>
   </nav>
@@ -207,13 +249,33 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 
   <aside class="sidecard">
    <div class="eyebrow">HOTLINE • ZALO</div>
-   <h2>Đặt xe 24/7</h2>
+   <div class="ll-hotline-heading">
+    <span class="ll-phone-emblem" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7.1 3.8 9.5 3a1.7 1.7 0 0 1 2 .9l1.2 2.8a1.7 1.7 0 0 1-.4 1.9l-1.5 1.3a14.2 14.2 0 0 0 3.3 3.3l1.3-1.5a1.7 1.7 0 0 1 1.9-.4l2.8 1.2a1.7 1.7 0 0 1 .9 2l-.8 2.4a2.4 2.4 0 0 1-2.4 1.6C10.2 18.5 5.5 13.8 4.7 6.2a2.4 2.4 0 0 1 2.4-2.4Z"/></svg>
+    </span>
+    <span><span class="ll-24-label">Đặt xe 24/7</span><small class="ll-online"><i></i> LUÔN SẴN SÀNG PHỤC VỤ</small></span>
+   </div>
    <p>XE GHÉP LƯU LƯƠNG – Đặt xe nhanh, kết nối thuận tiện.</p>
-   <div class="contactline"><span>Hotline</span><a href="tel:0399679926">0399 679 926</a></div>
-   <div class="contactline"><span>Zalo</span><a href="https://zalo.me/0399679926" target="_blank" rel="noopener">Nhắn Zalo</a></div>
-   <div class="contactline"><span>Fanpage</span><a href="https://www.facebook.com/share/1FTiaDR2dS/?mibextid=wwXIfr" target="_blank" rel="noopener">Truy cập</a></div>
-   <div class="contactline"><span>Group Facebook</span><a href="https://www.facebook.com/share/g/1MeBkV35kb/?mibextid=wwXIfr" target="_blank" rel="noopener">Tham gia</a></div>
-   <div class="contactline"><span>Facebook cá nhân</span><a href="https://www.facebook.com/share/1DjRbuubf6/?mibextid=wwXIfr" target="_blank" rel="noopener">Truy cập</a></div>
+   <div class="contactline ll-contact">
+    <span class="ll-contact-left"><i class="ll-app-icon ll-hotline-icon"><svg viewBox="0 0 24 24"><path d="M6.6 2.8 9.2 2a2 2 0 0 1 2.4 1.1l1.2 2.8a2 2 0 0 1-.5 2.2l-1.6 1.4a14 14 0 0 0 3.2 3.2l1.4-1.6a2 2 0 0 1 2.2-.5l2.8 1.2a2 2 0 0 1 1.1 2.4l-.8 2.6a2.7 2.7 0 0 1-2.7 1.9C10 18.7 5.3 14 4.7 6.5a2.7 2.7 0 0 1 1.9-2.7Z"/></svg></i><b>Hotline</b></span>
+    <a href="tel:0399679926">0399 679 926</a>
+   </div>
+   <div class="contactline ll-contact">
+    <span class="ll-contact-left"><i class="ll-app-icon ll-zalo-icon"><b>Z</b></i><b>Zalo</b></span>
+    <a href="https://zalo.me/0399679926" target="_blank" rel="noopener">Nhắn Zalo</a>
+   </div>
+   <div class="contactline ll-contact">
+    <span class="ll-contact-left"><i class="ll-app-icon ll-facebook-icon"><b>f</b></i><b>Facebook Fanpage</b></span>
+    <a href="https://www.facebook.com/share/1FTiaDR2dS/?mibextid=wwXIfr" target="_blank" rel="noopener">Truy cập</a>
+   </div>
+   <div class="contactline ll-contact">
+    <span class="ll-contact-left"><i class="ll-app-icon ll-facebook-icon"><b>f</b></i><b>Facebook Group</b></span>
+    <a href="https://www.facebook.com/share/g/1MeBkV35kb/?mibextid=wwXIfr" target="_blank" rel="noopener">Tham gia</a>
+   </div>
+   <div class="contactline ll-contact">
+    <span class="ll-contact-left"><i class="ll-app-icon ll-facebook-icon"><b>f</b></i><b>Facebook cá nhân</b></span>
+    <a href="https://www.facebook.com/share/1DjRbuubf6/?mibextid=wwXIfr" target="_blank" rel="noopener">Truy cập</a>
+   </div>
    <p style="margin-top:18px">Dịch vụ:</p>
    <span class="tag">Ghép khách</span><span class="tag">Bao xe 5 chỗ</span><span class="tag">Bao xe 7 chỗ</span><span class="tag">Xe bán tải</span>
   </aside>
@@ -228,6 +290,15 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
   </form>
   <div id="cancelStatus" class="status"></div>
   <p class="hint">Đơn đã hủy vẫn được lưu trong lịch sử đặt xe của trình duyệt này, không tự động xóa.</p>
+ </section>
+ <section class="card" id="lichsuchuyen" style="margin-top:18px">
+  <div class="section-title"><b>03</b><div><h2>Tra cứu lịch sử chuyến đã đặt</h2><div class="sub" style="margin:0">Nhập số điện thoại đã đặt xe và mã chuyến là 4 số cuối điện thoại.</div></div></div>
+  <form class="formgrid" id="historyForm">
+   <div class="field"><label for="historyPhone">Số điện thoại đặt xe *</label><input id="historyPhone" inputmode="tel" pattern="[0-9+ ]{9,15}" placeholder="Nhập số điện thoại" required></div>
+   <div class="field"><label for="historyCode">Mã chuyến (4 số cuối SĐT) *</label><input id="historyCode" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Ví dụ: 9926" required></div>
+   <div class="field full"><button class="btn btn-gold" type="submit">TRA CỨU LỊCH SỬ CHUYẾN</button></div>
+  </form><div class="status" id="historyStatus" aria-live="polite"></div><div id="customerHistory" aria-live="polite"></div>
+  <p class="hint">Mã chuyến là 4 số cuối điện thoại. Vì mã này không phải mã xác thực bảo mật, không nên dùng để hiển thị dữ liệu nhạy cảm.</p>
  </section>
  <div class="admin-access"><button type="button" id="adminOpen">Khu vực quản trị</button></div>
 </main>
@@ -244,14 +315,14 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
  <div class="modalbox">
   <div class="modalhead"><h2>Quản trị chuyến xe</h2><button class="x" id="adminClose">Đóng ✕</button></div>
   <div id="adminLogin">
-   <div class="notice">Đăng nhập bằng tài khoản Admin Firebase. Sau khi cấu hình Firebase, cùng một tài khoản có thể đăng nhập trên nhiều điện thoại/máy tính và xem chung lịch sử đơn.</div>
-   <div class="field"><label for="adminEmail">Email quản trị</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Email Admin"></div>
-   <div class="field" style="margin-top:9px"><label for="adminPass">Mật khẩu</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="Mật khẩu Firebase"></div>
+   <div class="notice">Đăng nhập quản trị Nhà Xe Lưu Lương. Chế độ hiện tại lưu dữ liệu trên thiết bị đang mở website; không đồng bộ giữa các máy.</div>
+   <div class="field"><label for="adminEmail">Tài khoản quản trị</label><input id="adminEmail" type="text" autocomplete="username" placeholder="Nhập tài khoản Admin"></div>
+   <div class="field" style="margin-top:9px"><label for="adminPass">Mật khẩu</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu Admin"></div>
    <button class="btn btn-dark" id="adminLoginBtn" style="margin-top:12px">Đăng nhập quản trị</button>
    <div id="adminMsg" class="status"></div>
   </div>
   <div id="adminPanel" style="display:none">
-   <div class="notice">Lịch sử đơn được tải từ cơ sở dữ liệu trực tuyến và đồng bộ giữa các thiết bị. Chỉ tài khoản Admin được cấp quyền mới xem và cập nhật đơn.</div>
+   <div class="notice">Lịch sử đơn trên thiết bị này. Đơn đặt từ thiết bị khác sẽ không tự đồng bộ khi chưa có máy chủ.</div>
    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
     <b id="bookingCount">Đang tải đơn…</b><button class="btn btn-light" id="adminLogout">Đăng xuất</button>
    </div>
@@ -265,47 +336,8 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const STORE='dvx50_bookings_v1', PASS='dvx50_admin_hash_v1';
-const TELEGRAM_BOT_TOKEN='9182354343:AAFiTMYVjFbgS4zWtsILDXsWBkbnZa_11a0';
-const TELEGRAM_CHAT_ID='7729221768';
-function formatDateVN(isoDate){
- if(!isoDate)return '';
- const m=String(isoDate).match(/^(\d{4})-(\d{2})-(\d{2})$/);
- return m?`${m[3]}/${m[2]}/${m[1]}`:isoDate;
-}
-function buildTelegramMessage(o){
- const fromAddr=[o.fromCommune,o.fromDistrict,o.fromProvince].filter(Boolean).join('/')+(o.fromAddress?` (${o.fromAddress})`:'');
- const toAddr=[o.toCommune,o.toDistrict,o.toProvince].filter(Boolean).join('/')+(o.toAddress?` (${o.toAddress})`:'');
- const lines=[
-  `${o.time}  ${formatDateVN(o.date)}`,
-  `Địa chỉ đón : ${fromAddr}`,
-  `Địa chỉ trả :${toAddr}`,
-  `Số điện thoại: ${o.phone}`,
-  `Ghi chú thêm: ${o.note||''}`
- ];
- if(o.currentLat && o.currentLng){
-  lines.push(`Vị trí hiện tại: https://www.google.com/maps?q=${encodeURIComponent(o.currentLat+','+o.currentLng)}`);
- }
- return lines.join('\n');
-}
-function buildCancelTelegramMessage(code,phone,o){
- const lines=[
-  '❌ KHÁCH HỦY CHUYẾN',
-  `Mã chuyến: ${code}`,
-  `Số điện thoại: ${phone}`
- ];
- if(o){
-  const fromAddr=[o.fromCommune,o.fromDistrict,o.fromProvince].filter(Boolean).join('/')+(o.fromAddress?` (${o.fromAddress})`:'');
-  const toAddr=[o.toCommune,o.toDistrict,o.toProvince].filter(Boolean).join('/')+(o.toAddress?` (${o.toAddress})`:'');
-  if(o.name) lines.push(`Khách hàng: ${o.name}`);
-  if(o.time||o.date) lines.push(`Thời gian đón: ${[o.time,formatDateVN(o.date)].filter(Boolean).join('  ')}`);
-  if(fromAddr) lines.push(`Địa chỉ đón: ${fromAddr}`);
-  if(toAddr) lines.push(`Địa chỉ trả: ${toAddr}`);
-  if(o.service) lines.push(`Dịch vụ: ${o.service}`);
-  if(o.price) lines.push(`Giá chuyến: ${o.price}`);
- }
- lines.push(`Thời gian hủy: ${new Date().toLocaleString('vi-VN')}`);
- return lines.join('\n');
-}
+// Dán URL Worker Telegram sau khi triển khai. Không đặt BOT TOKEN trong HTML vì khách có thể xem được.
+const TELEGRAM_ENDPOINT='https://YOUR-WORKER.your-subdomain.workers.dev';
 // CẤU HÌNH FIREBASE: điền thông tin Web App trong Firebase Console → Project settings → Your apps.
 const FIREBASE_CONFIG = {
  apiKey: 'YOUR_FIREBASE_API_KEY',
@@ -550,7 +582,7 @@ $('bookingForm').addEventListener('submit',async e=>{
  const phone=$('phone').value.replace(/\s/g,'');
  const p=routePrice();
  const order={
-  code:'DVX-'+Math.floor(100000+Math.random()*900000),name:$('name').value.trim(),phone,
+  code:phone.replace(/\D/g,'').slice(-4),id:'LL-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),name:$('name').value.trim(),phone,
   fromProvince:$('fromProvince').selectedOptions[0]?.textContent.replace(/^(Tỉnh|Thành phố) /,'')||'',fromDistrict:$('fromDistrict').selectedOptions[0]?.textContent.replace(/^(Quận|Huyện|Thị xã|Thành phố) /,'')||'',fromCommune:$('fromCommune').value.trim(),fromAddress:$('fromAddress').value.trim(),
   toProvince:$('toProvince').selectedOptions[0]?.textContent.replace(/^(Tỉnh|Thành phố) /,'')||'',toDistrict:$('toDistrict').selectedOptions[0]?.textContent.replace(/^(Quận|Huyện|Thị xã|Thành phố) /,'')||'',toCommune:$('toCommune').value.trim(),toAddress:$('toAddress').value.trim(),
   date:$('date').value,time:$('time').value,service:$('service').value,note:$('note').value.trim(),
@@ -566,27 +598,24 @@ $('bookingForm').addEventListener('submit',async e=>{
    // Không truy vấn danh sách đơn từ trình duyệt khách để tránh lộ dữ liệu khách khác.
    // Kiểm tra trùng lịch trên dữ liệu đang có tại máy; Admin có thể rà soát lịch sử tập trung.
    if(collision)order.status='Chờ lái xe nhận';
-   await fbDb.collection('bookings').doc(order.code).set(order);
+   await fbDb.collection('bookings').doc(order.id).set(order);
    cloudSaved=true;
   } catch(err) { cloudError=err.message||'Không lưu được cơ sở dữ liệu trực tuyến'; }
  } else { cloudError='Website chưa được cấu hình Firebase'; }
  arr.unshift(order);saveBookings(arr);
  let telegramSent=false, telegramError='';
  try {
-  const tgUrl=`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-  const tg=await fetch(tgUrl,{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text:buildTelegramMessage(order)})
-  });
-  const result=await tg.json().catch(()=>({}));
-  if(!tg.ok || result.ok!==true) throw new Error(result.description||result.error||'Máy chủ Telegram chưa nhận được đơn');
-  telegramSent=true;
+  if(!TELEGRAM_ENDPOINT.includes('YOUR-WORKER')) {
+   const tg=await fetch(TELEGRAM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)});
+   const result=await tg.json().catch(()=>({}));
+   if(!tg.ok || result.ok!==true) throw new Error(result.error||'Máy chủ Telegram chưa nhận được đơn');
+   telegramSent=true;
+  } else { telegramError='Chưa cấu hình máy chủ Telegram'; }
  } catch(err) { telegramError=err.message||'Không gửi được Telegram'; }
  const msg=`Đã tiếp nhận yêu cầu đặt xe. Mã chuyến: ${order.code}. Trạng thái: ${order.status}. Giá chuyến: ${order.price}.`;
- showStatus($('formStatus'),msg+(cloudSaved?' • ĐÃ LƯU TRÊN HỆ THỐNG, ADMIN CÓ THỂ XEM Ở MỌI MÁY':` • ${cloudError}; hiện chỉ lưu tạm trên thiết bị này`)+(telegramSent?' • ĐÃ GỬI THÔNG BÁO TELEGRAM':' • TELEGRAM: '+telegramError),(cloudSaved||telegramSent)?'ok':'wait');
+ showStatus($('formStatus'),msg+(cloudSaved?' • ĐÃ LƯU TRÊN HỆ THỐNG, ADMIN CÓ THỂ XEM Ở MỌI MÁY':` • ${cloudError}; hiện chỉ lưu tạm trên thiết bị này`)+(telegramSent?' • ĐÃ GỬI THÔNG BÁO TELEGRAM':(TELEGRAM_ENDPOINT.includes('YOUR-WORKER')?'':' • TELEGRAM: '+telegramError)),cloudSaved?'ok':'wait');
  // Không tự mở Zalo hoặc chuyển khách sang ứng dụng khác khi gửi đơn.
- $('bookingForm').reset();$('currentLat').value='';$('currentLng').value='';
+ $('bookingForm').reset();
  ['from','to'].forEach(side=>{ $(side+'District').disabled=true;$(side+'Commune').disabled=true;fillSelect($(side+'District'),[],'Chọn tỉnh trước');fillSelect($(side+'Commune'),[],'Chọn huyện trước'); });
  $('locationStatus').textContent='Bấm nút và cho phép trình duyệt truy cập vị trí. Tọa độ sẽ được gửi kèm đơn để tài xế mở trên Google Maps.';
  updatePrice();
@@ -597,26 +626,29 @@ $('cancelForm').addEventListener('submit',async e=>{
  const arr=getBookings(),i=arr.findIndex(x=>x.code.toUpperCase()===code&&x.phone.replace(/\s/g,'')===phone);
  if(i<0 && !firebaseConfigured){showStatus($('cancelStatus'),'Không tìm thấy chuyến trên thiết bị này.','err');return}
  try {
-  const cancelledAt=new Date().toISOString();
   if(firebaseConfigured){
-   await fbDb.collection('bookings').doc(code).update({status:'Đã hủy',cancelled:cancelledAt,cancelPhoneAttempt:phone});
+   const snap=await fbDb.collection('bookings').where('phone','==',phone).get();
+   const match=snap.docs.find(d=>d.data().code===code&&String(d.data().phone||'').replace(/\s/g,'')===phone);
+   if(!match) throw new Error('Không tìm thấy chuyến phù hợp.');
+   await match.ref.update({status:'Đã hủy',cancelled:new Date().toISOString(),cancelPhoneAttempt:phone});
   }
-  const order=i>=0?arr[i]:null;
-  if(order){order.status='Đã hủy';order.cancelled=cancelledAt;saveBookings(arr);}
-  let telegramSent=false, telegramError='';
-  try {
-   const tgUrl=`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-   const tg=await fetch(tgUrl,{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({chat_id:TELEGRAM_CHAT_ID,text:buildCancelTelegramMessage(code,phone,order)})
-   });
-   const result=await tg.json().catch(()=>({}));
-   if(!tg.ok || result.ok!==true) throw new Error(result.description||result.error||'Máy chủ Telegram chưa nhận được thông báo hủy');
-   telegramSent=true;
-  } catch(tgErr){ telegramError=tgErr.message||'Không gửi được Telegram'; }
-  showStatus($('cancelStatus'),'Đã ghi nhận yêu cầu hủy chuyến. Thông tin đặt xe vẫn được lưu trong lịch sử.'+(telegramSent?' • ĐÃ GỬI THÔNG BÁO TELEGRAM':' • TELEGRAM: '+telegramError),telegramSent?'ok':'wait');
+  if(i>=0){arr[i].status='Đã hủy';arr[i].cancelled=new Date().toISOString();saveBookings(arr);}
+  showStatus($('cancelStatus'),'Đã ghi nhận yêu cầu hủy chuyến. Thông tin đặt xe vẫn được lưu trong lịch sử.','ok');
  } catch(err){showStatus($('cancelStatus'),'Không xác minh được mã chuyến/số điện thoại hoặc máy chủ đang lỗi. '+(err.message||''),'err');}
+});
+$('historyForm').addEventListener('submit',async e=>{
+ e.preventDefault();const phone=$('historyPhone').value.replace(/\s/g,''),code=$('historyCode').value.trim(),digits=phone.replace(/\D/g,'');
+ if(digits.slice(-4)!==code){showStatus($('historyStatus'),'Mã chuyến phải đúng 4 số cuối của số điện thoại.','err');$('customerHistory').innerHTML='';return;}
+ showStatus($('historyStatus'),'Đang tra cứu…','wait');$('customerHistory').innerHTML='';
+ try{
+  let orders=getBookings().filter(o=>o.phone.replace(/\s/g,'').replace(/\D/g,'')===digits&&o.code===code);
+  if(firebaseConfigured){const snap=await fbDb.collection('bookings').where('phone','==',phone).get();orders=snap.docs.map(d=>d.data()).filter(o=>o.code===code&&String(o.phone||'').replace(/\D/g,'')===digits);}
+  orders.sort((a,b)=>(b.created||'').localeCompare(a.created||''));
+  if(!orders.length){showStatus($('historyStatus'),'Chưa tìm thấy chuyến nào. Hãy kiểm tra số điện thoại hoặc thử trên thiết bị đã đặt xe.','err');return;}
+  const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('customerHistory').innerHTML=orders.map(o=>`<article class="adminrow" style="margin-top:12px"><b>Mã chuyến: ${esc(o.code)}</b><br><b>${esc(o.date)} · ${esc(o.time)}</b><br>${esc(o.fromProvince)} ${esc(o.fromDistrict)} ${esc(o.fromCommune)} → ${esc(o.toProvince)} ${esc(o.toDistrict)} ${esc(o.toCommune)}<br>Dịch vụ: ${esc(o.service)}<br>Giá: ${esc(o.price)}<br>Trạng thái: <b>${esc(o.status)}</b><br>Ghi chú của nhà xe: ${esc(o.customerNote||'Chưa có ghi chú.')}</article>`).join('');
+  showStatus($('historyStatus'),'Tìm thấy '+orders.length+' chuyến đã đặt.','ok');
+ }catch(err){showStatus($('historyStatus'),'Không tra cứu được dữ liệu. '+(err.message||''),'err');}
 });
 async function hash(s){
  if(globalThis.crypto&&crypto.subtle){
@@ -633,15 +665,34 @@ $('adminClose').onclick=()=>$('adminModal').classList.remove('show');
 $('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))$('adminModal').classList.remove('show')});
 $('adminLoginBtn').onclick=async()=>{
  const email=$('adminEmail').value.trim(),pass=$('adminPass').value;
- if(!firebaseConfigured){showStatus($('adminMsg'),'Chưa cấu hình Firebase. Cần điền Firebase Config và triển khai Firestore Rules theo file hướng dẫn.','err');return}
- if(!email||!pass){showStatus($('adminMsg'),'Vui lòng nhập email và mật khẩu Admin.','err');return}
+ if(!email||!pass){showStatus($('adminMsg'),'Vui lòng nhập tài khoản và mật khẩu Admin.','err');return}
+ if(!firebaseConfigured){
+  // Tài khoản demo chạy độc lập, không cần Firebase. Chỉ phù hợp bản thử nghiệm/cục bộ.
+  if(email.trim()==='admin' && pass==='LuuLuong@2027'){
+   adminUser={local:true,uid:'local-admin'};
+   $('adminLogin').style.display='none';$('adminPanel').style.display='block';await renderAdmin();
+  } else showStatus($('adminMsg'),'Sai tài khoản hoặc mật khẩu. Vui lòng thử lại.','err');
+  return;
+ }
  try {
   const cred=await fbAuth.signInWithEmailAndPassword(email,pass);adminUser=cred.user;
   $('adminLogin').style.display='none';$('adminPanel').style.display='block';await renderAdmin();
  } catch(err){showStatus($('adminMsg'),'Đăng nhập không thành công: '+(err.message||'Kiểm tra email/mật khẩu.'),'err');}
 };
 async function renderAdmin(){
- const list=$('bookingList');list.innerHTML='<p class="sub">Đang tải lịch sử đơn từ máy chủ…</p>';
+ const list=$('bookingList');list.innerHTML='<p class="sub">Đang tải lịch sử đơn…</p>';
+ if(!firebaseConfigured && adminUser && adminUser.local){
+  const orders=getBookings();$('bookingCount').textContent=orders.length+' đơn trên thiết bị này';list.innerHTML='';
+  if(!orders.length){list.innerHTML='<p class="sub">Chưa có đơn đặt xe trên thiết bị này.</p>';return}
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  orders.forEach(o=>{
+   const div=document.createElement('div');div.className='adminrow';
+   const p=document.createElement('p');p.innerHTML=`<b>${esc(o.code)}</b> · ${esc(o.name)} · <b>${esc(o.phone)}</b><br>${esc(o.fromProvince)} ${esc(o.fromDistrict)} ${esc(o.fromCommune)} ${esc(o.fromAddress||'')} → ${esc(o.toProvince)} ${esc(o.toDistrict)} ${esc(o.toCommune)} ${esc(o.toAddress||'')}<br>${esc(o.date)} ${esc(o.time)} · ${esc(o.service)}<br>Giá: ${esc(o.price)}<br>Trạng thái: ${esc(o.status)}<br>Ghi chú: ${esc(o.note||'—')}`;div.appendChild(p);
+   if(o.currentLat&&o.currentLng){const a=document.createElement('a');a.className='btn btn-gold';a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.currentLat+','+o.currentLng)}`;a.target='_blank';a.rel='noopener';a.textContent='Mở vị trí trên Google Maps';div.appendChild(a)}
+   const status=document.createElement('select');['Đã tiếp nhận chuyến','Chờ lái xe nhận','Chờ báo giá','Đã xác nhận','Đang thực hiện','Hoàn thành','Đã hủy'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;if(o.status===v)op.selected=true;status.appendChild(op)});
+   status.onchange=()=>{const all=getBookings(),idx=all.findIndex(x=>x.id===o.id);if(idx>=0){all[idx].status=status.value;saveBookings(all);o.status=status.value}};div.appendChild(status);const cn=document.createElement('textarea');cn.placeholder='Ghi chú gửi khách hàng';cn.value=o.customerNote||'';cn.style.width='100%';cn.style.marginTop='8px';const cb=document.createElement('button');cb.type='button';cb.className='btn btn-gold';cb.textContent='LƯU GHI CHÚ CHO KHÁCH';cb.onclick=()=>{const all=getBookings(),idx=all.findIndex(x=>x.id===o.id);if(idx>=0){all[idx].customerNote=cn.value.trim();saveBookings(all);o.customerNote=cn.value.trim();cb.textContent='ĐÃ LƯU';}};div.appendChild(cn);div.appendChild(cb);list.appendChild(div);
+  });return;
+ }
  if(!firebaseConfigured||!adminUser){$('bookingCount').textContent='Chưa kết nối';list.textContent='Chưa có kết nối Firebase/Admin.';return}
  try {
   const snap=await fbDb.collection('bookings').orderBy('created','desc').limit(300).get();
@@ -657,17 +708,17 @@ async function renderAdmin(){
    if(o.currentLat&&o.currentLng){const a=document.createElement('a');a.className='btn btn-gold';a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.currentLat+','+o.currentLng)}`;a.target='_blank';a.rel='noopener';a.textContent='📍 MỞ VỊ TRÍ KHÁCH TRÊN GOOGLE MAPS';a.style.margin='8px 0';div.appendChild(a);}
    const status=document.createElement('select');['Đã tiếp nhận chuyến','Chờ lái xe nhận','Chờ báo giá','Đã xác nhận','Đang thực hiện','Hoàn thành','Đã hủy'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;if(o.status===v)op.selected=true;status.appendChild(op)});
    status.onchange=async()=>{status.disabled=true;try{await fbDb.collection('bookings').doc(o.code).update({status:status.value,statusUpdated:new Date().toISOString()});o.status=status.value;}catch(err){alert('Không cập nhật được trạng thái: '+(err.message||''));status.value=o.status;}finally{status.disabled=false;}};
-   div.appendChild(status);list.appendChild(div);
+   div.appendChild(status);const customerNote=document.createElement('textarea');customerNote.placeholder='Ghi chú gửi khách hàng (khách sẽ thấy khi tra cứu lịch sử)';customerNote.value=o.customerNote||'';customerNote.style.width='100%';customerNote.style.marginTop='8px';const saveCustomerNote=document.createElement('button');saveCustomerNote.type='button';saveCustomerNote.className='btn btn-gold';saveCustomerNote.textContent='LƯU GHI CHÚ CHO KHÁCH';saveCustomerNote.onclick=async()=>{saveCustomerNote.disabled=true;try{await fbDb.collection('bookings').doc(o.id||o.code).update({customerNote:customerNote.value.trim(),customerNoteUpdated:new Date().toISOString()});o.customerNote=customerNote.value.trim();saveCustomerNote.textContent='ĐÃ LƯU';}catch(err){alert('Không lưu được ghi chú: '+(err.message||''));}finally{saveCustomerNote.disabled=false;}};div.appendChild(customerNote);div.appendChild(saveCustomerNote);list.appendChild(div);
   });
  } catch(err){$('bookingCount').textContent='Lỗi tải đơn';list.textContent='Không tải được lịch sử. Kiểm tra Firestore Rules và quyền Admin: '+(err.message||'');}
 }
-$('adminLogout').onclick=async()=>{if(fbAuth)await fbAuth.signOut();adminUser=null;$('adminPanel').style.display='none';$('adminLogin').style.display='block';$('adminPass').value=''};
+$('adminLogout').onclick=async()=>{if(fbAuth && firebaseConfigured)await fbAuth.signOut();adminUser=null;$('adminPanel').style.display='none';$('adminLogin').style.display='block';$('adminPass').value=''};
 const today=new Date();$('date').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 updatePrice();
 </script>
 
 <script>
-(()=>{const c=document.getElementById('tetFireworks');if(!c)return;const ctx=c.getContext('2d');let w=0,h=0,parts=[],rockets=[],last=0;const colors=['#ffd76a','#ff4f6d','#7ee7ff','#ffffff','#ff9f43','#ff6bd6'];function resize(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0)}function burst(x,y){const color=colors[Math.floor(Math.random()*colors.length)],n=22+Math.random()*12;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*3.7;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:45+Math.random()*35,max:80,color,size:1+Math.random()*2})}}function launch(){rockets.push({x:Math.random()*w,y:h+8,vx:(Math.random()-.5)*1.2,vy:-4-Math.random()*2.2,target:h*(.18+Math.random()*.42),color:colors[Math.floor(Math.random()*colors.length)]})}function frame(t){ctx.clearRect(0,0,w,h);if(t-last>3200){launch();last=t}rockets=rockets.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy+=.035;ctx.fillStyle=r.color;ctx.shadowBlur=12;ctx.shadowColor=r.color;ctx.fillRect(r.x,r.y,2,7);ctx.shadowBlur=0;if(r.y<=r.target){burst(r.x,r.y);return false}return true});parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=9;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame)}resize();addEventListener('resize',resize);requestAnimationFrame(frame)})();
+(()=>{const c=document.getElementById('tetFireworks');if(!c)return;const ctx=c.getContext('2d');let w=0,h=0,parts=[],rockets=[],last=0;const colors=['#ffd76a','#ff4f6d','#7ee7ff','#ffffff','#ff9f43','#ff6bd6'];function resize(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0)}function burst(x,y){const color=colors[Math.floor(Math.random()*colors.length)],n=42+Math.random()*22;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*3.7;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:45+Math.random()*35,max:80,color,size:1+Math.random()*2})}}function launch(){rockets.push({x:Math.random()*w,y:h+8,vx:(Math.random()-.5)*1.2,vy:-4-Math.random()*2.2,target:h*(.18+Math.random()*.42),color:colors[Math.floor(Math.random()*colors.length)]})}function frame(t){ctx.clearRect(0,0,w,h);if(t-last>1250){launch();if(Math.random()>.55)launch();last=t}rockets=rockets.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy+=.035;ctx.fillStyle=r.color;ctx.shadowBlur=12;ctx.shadowColor=r.color;ctx.fillRect(r.x,r.y,2,7);ctx.shadowBlur=0;if(r.y<=r.target){burst(r.x,r.y);return false}return true});parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=9;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame)}resize();addEventListener('resize',resize);requestAnimationFrame(frame)})();
 </script>
 
 <script>
@@ -675,17 +726,17 @@ updatePrice();
  const layer=document.getElementById('tetFallLayer');
  if(layer){
   const symbols=['🌸','🌼','🌺','✨','🟡'];
-  for(let i=0;i<24;i++){const e=document.createElement('span');e.className='tet-petal';e.textContent=symbols[i%symbols.length];e.style.setProperty('--x',(Math.random()*100)+'%');e.style.setProperty('--s',(12+Math.random()*14)+'px');e.style.setProperty('--d',(12+Math.random()*17)+'s');e.style.setProperty('--delay',(-Math.random()*25)+'s');e.style.setProperty('--drift',(-90+Math.random()*180)+'px');layer.appendChild(e)}
+  for(let i=0;i<7;i++){const e=document.createElement('span');e.className='tet-petal';e.textContent=symbols[i%symbols.length];e.style.setProperty('--x',(Math.random()*100)+'%');e.style.setProperty('--s',(12+Math.random()*14)+'px');e.style.setProperty('--d',(12+Math.random()*17)+'s');e.style.setProperty('--delay',(-Math.random()*25)+'s');e.style.setProperty('--drift',(-90+Math.random()*180)+'px');layer.appendChild(e)}
  }
  // Giam mat do hieu ung: giu hoa roi, tat lop phao hoa toan man hinh.
- const c=document.getElementById('tetGlobalFireworks');if(!c)return;return;
+ const c=document.getElementById('tetGlobalFireworks');if(!c)return;
  const ctx=c.getContext('2d');if(!ctx)return;
  let w=0,h=0,rockets=[],sparks=[],last=0,frameNo=0;
  const colors=['#ffd34e','#ff3158','#fff4c2','#ff8c27','#ff54c8','#55dcff'];
  function resize(){const d=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}
  function launch(){const x=w*(.12+Math.random()*.76);rockets.push({x,y:h+8,vx:(Math.random()-.5)*1.3,vy:- (5+Math.random()*2.8),target:h*(.14+Math.random()*.42),color:colors[Math.random()*colors.length|0],trail:[]})}
- function burst(x,y,color){const n=85+(Math.random()*45|0);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4.1;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:48+Math.random()*35,max:83,color,size:1+Math.random()*2.2})}}
- function tick(t){ctx.clearRect(0,0,w,h);if(t-last>650){launch();if(Math.random()>.35)launch();last=t}
+ function burst(x,y,color){const n=58+(Math.random()*28|0);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4.1;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:48+Math.random()*35,max:83,color,size:1+Math.random()*2.2})}}
+ function tick(t){ctx.clearRect(0,0,w,h);if(t-last>1450){launch();if(Math.random()>.65)launch();last=t}
   rockets=rockets.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy+=.035;ctx.save();ctx.globalAlpha=.95;ctx.strokeStyle=r.color;ctx.shadowColor=r.color;ctx.shadowBlur=14;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(r.x,r.y+12);ctx.lineTo(r.x-r.vx*2,r.y+25);ctx.stroke();ctx.restore();if(r.y<=r.target){burst(r.x,r.y,r.color);return false}return true});
   sparks=sparks.filter(p=>p.life>0);for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life--;ctx.save();ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();ctx.restore()}
   frameNo++;requestAnimationFrame(tick)
@@ -768,6 +819,170 @@ updatePrice();
  setTimeout(()=>{burst(w*.28,h*.28,1);burst(w*.72,h*.36,1);start()},450);
 })();
 </script>
+
+
+<style id="ll-premium-refresh">
+:root{--ll-wine:#4d0714;--ll-wine2:#7e1425;--ll-gold:#d6ad55;--ll-gold-light:#f7e5ad;--ll-cream:#fffaf0;--ll-ink:#2b1b1b;--ll-shadow:0 18px 48px rgba(65,8,20,.13)}
+body{font-family:Inter,"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ll-ink);background-color:#fbf5e9}
+.topbar{padding:15px clamp(16px,4vw,48px);background:linear-gradient(105deg,#32040d,#761326 58%,#3b0610);box-shadow:0 8px 26px #32040d30}
+.brand{font-size:clamp(16px,1.4vw,21px);letter-spacing:.12em}.brand span{color:#f6d887}
+.toplinks a{padding:10px 16px;border:1px solid #f2d98b77;border-radius:999px;font-weight:750;transition:.2s}.toplinks a:hover{background:#f7e5ad;color:#4d0714;transform:translateY(-2px)}
+main{max-width:1240px;padding:0 clamp(12px,2.2vw,28px);margin:clamp(20px,3vw,38px) auto}
+.grid{grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:22px;align-items:start}
+.card,.sidecard{border-radius:24px;box-shadow:var(--ll-shadow);padding:clamp(18px,2.4vw,30px)}
+.card{border:1px solid #e7d4a8;background:linear-gradient(145deg,#fffefa,#fff8e9)}
+.card h2,.prices h2{font-size:clamp(20px,2vw,25px);letter-spacing:-.025em;color:#6c1020}
+.section-title{gap:14px}.section-title b{width:44px;height:44px;min-width:44px;border-radius:15px;background:linear-gradient(145deg,#5b0a19,#a11d32);color:#fbe7ae;box-shadow:0 7px 18px #78152933}
+.section-title b svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sub{font-size:13px}.field{gap:8px}label{font-size:13px;letter-spacing:.01em;color:#57323a}
+input,select,textarea{border:1px solid #ddcfb3;border-radius:13px;padding:13px 14px;min-height:46px;background:#fffdf8;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:#b88b35;box-shadow:0 0 0 4px #d6ad5528}
+.btn{border-radius:13px;min-height:44px;padding:12px 18px;transition:transform .18s,box-shadow .18s,filter .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.btn-gold{background:linear-gradient(135deg,#f9e6a9,#d6ad55);color:#3e1015;box-shadow:0 8px 20px #b88b3530}.btn-dark{background:linear-gradient(135deg,#3e0611,#84182a)}
+.addressbox,.pricebox{border-radius:16px;background:#fffaf0;border-color:#e8d4a8}
+.sidecard{border:1px solid #d6ad55;background:radial-gradient(circle at 92% 4%,#e8bd6440,transparent 30%),linear-gradient(150deg,#3c0610,#781326 70%,#4b0915)}
+.contactline{padding:15px 0;font-size:14px}.tag{border-color:#f5d98b66;background:#ffffff12}
+.route{border-radius:16px;box-shadow:0 7px 20px #6b102010}.routehead{padding:13px 16px}.routebody{padding:13px 16px;font-size:13px}
+.admin-access{margin:28px 0 12px}.admin-access button{font-size:12px;color:#76525a;padding:9px 14px;border:1px solid #d9c59a;border-radius:999px;background:#fffaf0}
+.modal{backdrop-filter:blur(8px)}.modalbox{border:1px solid #e5ca83;border-radius:24px;box-shadow:0 28px 90px #16030955;padding:clamp(18px,3vw,30px)}.modalhead h2{color:#721326}.adminrow{border-radius:16px;padding:16px;background:#fffdf8}.notice{border-radius:14px;background:#fff7e2;border-color:#ead18e}
+footer{padding:30px 16px;line-height:1.8}
+.ll-social-float{right:clamp(12px,2vw,24px)!important;bottom:clamp(18px,4vh,44px)!important;gap:12px!important}
+.ll-social-btn{width:54px;height:54px;border-width:2px;box-shadow:0 8px 22px #21050b35;animation:none}.ll-social-btn:hover{transform:translateY(-3px) scale(1.04)}
+.ll-social-btn::after,.ll-social-btn::before{display:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.sidecard{order:2}.card{order:1}}
+@media(max-width:600px){
+ .topbar{padding:13px 14px;gap:10px}.toplinks{width:100%;display:grid;grid-template-columns:1fr 1fr}.toplinks a{text-align:center;padding:9px 10px}
+ main{margin:14px auto;padding:0 10px}.grid{gap:14px}.card,.sidecard{padding:17px;border-radius:18px}.section-title b{width:40px;height:40px;min-width:40px}
+ .formgrid{grid-template-columns:1fr;gap:11px}.field.full{grid-column:auto}.addressbox{grid-template-columns:1fr}.addressbox h3{grid-column:auto}
+ .hero.tet-image-hero .tet-marquee{font-size:11px;letter-spacing:.04em}.hero.tet-image-hero .tet-marquee span{animation-duration:30s}
+ .btn{min-height:46px}.hero-actions .btn{flex:1 1 auto}.ll-social-float{right:9px!important;bottom:12px!important;gap:8px!important}.ll-social-btn{width:45px;height:45px}.ll-phone svg{width:24px;height:24px}.ll-facebook svg{width:27px;height:27px}
+ .modal{padding:9px}.modalbox{max-height:94vh;padding:17px;border-radius:18px}.adminrow{padding:12px}.adminrow select{width:100%;max-width:none;margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.ll-social-btn,.btn,.toplinks a{transition:none}}
+</style>
+<script id="ll-real-svg-icons">
+(()=>{
+ const icons=[
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V8.5L12 3l8 5.5V19a2 2 0 0 1-2 2h-4v-6h-4v6H6a2 2 0 0 1-2-2Z"/><path d="M9 10h6"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>'
+ ];
+ document.querySelectorAll('.section-title b').forEach((el,i)=>{el.innerHTML=icons[i%icons.length];el.setAttribute('aria-hidden','true')});
+ const zalo=document.querySelector('.ll-zalo-mark');if(zalo){zalo.innerHTML='<svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true"><path fill="currentColor" d="M7 5h18a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-8l-6 4v-4H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"/><path d="M10 12h12l-8 7h8" fill="none" stroke="#087ff5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';zalo.style.border='0';zalo.style.padding='0';zalo.style.display='grid';zalo.style.placeItems='center'}
+})();
+</script>
+
+
+<style id="ll-hotline-fireworks-upgrade">
+.sidecard{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1.5px solid #ffe39a!important;
+ background:
+  radial-gradient(ellipse at 92% 4%,rgba(255,210,91,.34),transparent 32%),
+  radial-gradient(ellipse at 8% 100%,rgba(255,86,92,.22),transparent 38%),
+  linear-gradient(135deg,#39040d 0%,#741022 48%,#9b2630 72%,#470712 100%)!important;
+ box-shadow:0 18px 48px rgba(64,3,16,.34),inset 0 0 0 2px rgba(255,229,160,.15),inset 0 0 32px rgba(255,198,83,.10)!important;
+}
+.sidecard:after{
+ content:"";position:absolute;inset:7px;border:1px solid rgba(255,224,147,.45);
+ border-radius:18px;pointer-events:none;z-index:-1;
+ box-shadow:inset 0 0 22px rgba(255,224,147,.08);
+}
+.sidecard .eyebrow{color:#ffdf80!important;text-shadow:0 0 12px #ffc94b88;letter-spacing:.24em}
+.ll-hotline-heading{display:flex;align-items:center;gap:14px;margin:10px 0 15px;position:relative}
+.ll-phone-emblem{
+ width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;
+ color:#fff;background:radial-gradient(circle at 35% 25%,#ffecae,#d89b23 52%,#8d4c08);
+ border:2px solid #ffe6a1;box-shadow:0 0 0 5px #ffd76a24,0 0 24px #ffc94b99;
+ animation:llPhonePulse 1.45s ease-in-out infinite;
+}
+.ll-phone-emblem svg{width:31px;height:31px;fill:currentColor;filter:drop-shadow(0 2px 2px #7b351b66)}
+.ll-24-label{display:block;color:#ffe18a!important;font-size:clamp(27px,3vw,39px);font-weight:900;line-height:1.1;text-shadow:0 2px 0 #6b111d,0 0 18px #ffc94b88}
+.ll-online{display:flex;align-items:center;gap:7px;margin-top:8px;color:#fff1c5;font-size:10px;font-weight:850;letter-spacing:.13em}
+.ll-online i{width:8px;height:8px;border-radius:50%;background:#62ff9a;box-shadow:0 0 0 4px #62ff9a2b,0 0 13px #62ff9a;animation:llOnlineBlink 1s ease-in-out infinite}
+.sidecard .contactline{border-bottom:1px solid #ffe4a52e;padding:16px 0;font-size:clamp(14px,1.3vw,17px)}
+.sidecard .contactline a{color:#ffe29a!important;text-shadow:0 0 10px #ffc94b44}
+.sidecard .tag{border:1px solid #ffe09a77;background:linear-gradient(135deg,#ffffff1c,#ffffff08);box-shadow:inset 0 1px #ffffff18;color:#fff4d7;padding:8px 13px;font-weight:700}
+.sidecard p{color:#fff0e5!important}
+@keyframes llPhonePulse{0%,100%{transform:scale(1);box-shadow:0 0 0 5px #ffd76a24,0 0 18px #ffc94b66}50%{transform:scale(1.09);box-shadow:0 0 0 10px #ffd76a12,0 0 30px #ffc94bcc}}
+@keyframes llOnlineBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.tet-petal{opacity:.55!important}
+.tet-global-fireworks{z-index:2!important;pointer-events:none!important}
+@media(max-width:600px){
+ .ll-phone-emblem{width:50px;height:50px;flex-basis:50px}
+ .ll-phone-emblem svg{width:27px;height:27px}
+ .sidecard .contactline{padding:13px 0}
+}
+@media(prefers-reduced-motion:reduce){.ll-phone-emblem,.ll-online i{animation:none}}
+</style>
+
+
+<style id="ll-real-app-icons-and-brand">
+/* Wordmark được thiết kế lại: gọn, sang và rõ dấu tiếng Việt */
+.topbar{min-height:82px!important;padding:13px clamp(16px,3.5vw,46px)!important;background:linear-gradient(110deg,#31040d,#680d20 58%,#39050f)!important;border-bottom:2px solid #d9ae58!important}
+.ll-brand{display:flex;align-items:center;gap:12px;position:relative;white-space:nowrap;letter-spacing:0!important}
+.ll-brand-small{font-size:clamp(12px,1.25vw,16px)!important;font-weight:800;letter-spacing:.22em!important;color:#fff4d8!important}
+.ll-brand-name{font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(23px,3vw,37px)!important;font-weight:900!important;letter-spacing:.075em!important;line-height:1!important;color:#ffe19a!important;
+ text-shadow:0 1px 0 #9d672a,0 3px 0 #6d371a,0 7px 18px #f5c55b66!important}
+.ll-brand-spark{color:#ffe6a2;font-size:20px;text-shadow:0 0 12px #ffd15c;animation:llSpark 2s ease-in-out infinite}
+.ll-contact{align-items:center!important;min-height:66px}
+.ll-contact-left{display:flex;align-items:center;gap:12px;color:#fff5e5}
+.ll-app-icon{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;border-radius:12px;box-shadow:0 4px 12px #18020a66,inset 0 1px #ffffff55}
+.ll-app-icon svg{width:23px;height:23px;fill:#fff}
+.ll-hotline-icon{background:linear-gradient(145deg,#34d879,#078a4a);border:1px solid #9dffc1;border-radius:50%}
+.ll-zalo-icon{background:#0878ed;border:1px solid #9dd0ff;border-radius:50%;position:relative}
+.ll-zalo-icon b{font-family:Arial,sans-serif;font-size:22px;font-weight:900;font-style:italic;color:#fff;letter-spacing:-2px}
+.ll-facebook-icon{background:linear-gradient(145deg,#3995ff,#0866ff);border:1px solid #9dcaff;border-radius:50%}
+.ll-facebook-icon b{font-family:Arial,sans-serif;font-size:31px;font-weight:900;color:#fff;line-height:1;transform:translateY(4px)}
+.ll-contact-left> b{font-size:clamp(14px,1.2vw,17px);font-weight:650}
+.ll-contact>a{font-size:clamp(14px,1.25vw,17px);font-weight:850!important}
+@keyframes llSpark{0%,100%{opacity:.55;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
+@media(max-width:600px){
+ .topbar{min-height:68px!important}
+ .ll-brand{gap:8px}
+ .ll-brand-name{font-size:23px!important;letter-spacing:.04em!important}
+ .ll-brand-small{font-size:11px!important}
+ .ll-contact{min-height:58px}
+ .ll-app-icon{width:34px;height:34px;flex-basis:34px}
+}
+</style>
+
+
+<style id="ll-animated-app-icons">
+/* Icon ứng dụng chuyển động liên tục, nhẹ và dễ nhận diện */
+.ll-contact .ll-app-icon{
+ position:relative;isolation:isolate;overflow:visible;
+ animation:llIconFloat 2.8s ease-in-out infinite,llIconGlow 2s ease-in-out infinite;
+}
+.ll-contact:nth-of-type(2) .ll-app-icon{animation-delay:.15s}
+.ll-contact:nth-of-type(3) .ll-app-icon{animation-delay:.3s}
+.ll-contact:nth-of-type(4) .ll-app-icon{animation-delay:.45s}
+.ll-contact:nth-of-type(5) .ll-app-icon{animation-delay:.6s}
+.ll-contact .ll-app-icon:after{
+ content:"";position:absolute;inset:-5px;border:2px solid currentColor;border-radius:inherit;
+ opacity:0;animation:llIconRipple 2s ease-out infinite;pointer-events:none
+}
+.ll-hotline-icon:after{color:#42f59a}
+.ll-zalo-icon:after{color:#55baff}
+.ll-facebook-icon:after{color:#8bc4ff}
+.ll-contact .ll-hotline-icon svg{animation:llPhoneWiggle 1.8s ease-in-out infinite;transform-origin:50% 50%}
+.ll-contact .ll-zalo-icon b{animation:llZaloPop 1.7s ease-in-out infinite}
+.ll-contact .ll-facebook-icon b{animation:llFacebookBounce 1.8s ease-in-out infinite}
+.ll-contact>a{transition:filter .25s ease,transform .25s ease}
+.ll-contact>a:hover{filter:brightness(1.25);transform:translateX(-3px)}
+@keyframes llIconFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
+@keyframes llIconGlow{0%,100%{box-shadow:0 4px 12px #18020a66,0 0 5px #ffffff22,inset 0 1px #ffffff55}50%{box-shadow:0 5px 20px #ffd36a55,0 0 16px #ffffff55,inset 0 1px #ffffff88}}
+@keyframes llIconRipple{0%{transform:scale(.85);opacity:.55}80%,100%{transform:scale(1.5);opacity:0}}
+@keyframes llPhoneWiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-13deg)}82%{transform:rotate(13deg)}88%{transform:rotate(-8deg)}94%{transform:rotate(5deg)}}
+@keyframes llZaloPop{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+@keyframes llFacebookBounce{0%,100%{transform:translateY(4px)}50%{transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){
+ .ll-contact .ll-app-icon,.ll-contact .ll-app-icon:after,
+ .ll-contact .ll-hotline-icon svg,.ll-contact .ll-zalo-icon b,
+ .ll-contact .ll-facebook-icon b{animation:none!important}
+}
+</style>
 
 </body>
 </html>
