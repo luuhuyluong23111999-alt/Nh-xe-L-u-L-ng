@@ -345,7 +345,7 @@ const STORE='dvx50_bookings_v1', PASS='dvx50_admin_hash_v1';
 // Dán URL Worker Telegram sau khi triển khai. Không đặt BOT TOKEN trong HTML vì khách có thể xem được.
 const TELEGRAM_ENDPOINT='https://YOUR-WORKER.your-subdomain.workers.dev';
 // Cấu hình Firebase của ứng dụng web của bạn
-const firebaseConfig = { 
+const FIREBASE_CONFIG = { 
   apiKey : "AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM" , 
   authDomain : "nhaxeluuluong.firebaseapp.com" , 
   projectId : "nhaxeluuluong" , 
@@ -771,10 +771,30 @@ async function hash(s){
  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
  return 'local-'+(h>>>0).toString(16);
 }
-$('adminOpen').onclick=()=>{$('adminModal').classList.add('show');$('adminLogin').style.display='block';$('adminPanel').style.display='none';$('adminPass').value='';$('adminMsg').className='status';$('adminMsg').textContent=''};
-$('adminClose').onclick=()=>$('adminModal').classList.remove('show');
-$('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))$('adminModal').classList.remove('show')});
-$('adminLoginBtn').onclick=async()=>{
+if ($('adminOpen')) {
+  $('adminOpen').onclick = () => {
+    if ($('adminModal')) $('adminModal').classList.add('show');
+    if ($('adminLogin')) $('adminLogin').style.display = 'block';
+    if ($('adminPanel')) $('adminPanel').style.display = 'none';
+    if ($('adminPass')) $('adminPass').value = '';
+    if ($('adminMsg')) {
+      $('adminMsg').className = 'status';
+      $('adminMsg').textContent = '';
+    }
+  };
+}
+if ($('adminClose')) {
+  $('adminClose').onclick = () => {
+    if ($('adminModal')) $('adminModal').classList.remove('show');
+  };
+}
+if ($('adminModal')) {
+  $('adminModal').addEventListener('click', e => {
+    if (e.target === $('adminModal')) $('adminModal').classList.remove('show');
+  });
+}
+if ($('adminLoginBtn')) {
+  $('adminLoginBtn').onclick = async () => {
  const email=$('adminEmail').value.trim(),pass=$('adminPass').value;
  if(!email||!pass){showStatus($('adminMsg'),'Vui lòng nhập tài khoản và mật khẩu Admin.','err');return}
  if(!firebaseConfigured){
