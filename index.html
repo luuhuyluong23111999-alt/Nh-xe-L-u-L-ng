@@ -329,7 +329,7 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 <div class="modalbox">
 <div class="modalhead"><h2>Quản trị chuyến xe</h2><button class="x" id="adminClose">Đóng ✕</button></div>
 <div id="adminLogin">
-<div class="notice">Đăng nhập quản trị Nhà Xe Lưu Lương bằng tài khoản Firebase đã được cấp quyền Admin. Không sử dụng tài khoản dự phòng trong mã nguồn.</div>
+<div class="notice">Đăng nhập quản trị Nhà Xe Lưu Lương. Chế độ hiện tại lưu dữ liệu trên thiết bị đang mở website; không đồng bộ giữa các máy.</div>
 <div class="field"><label for="adminEmail">Tài khoản quản trị</label><input autocomplete="username" id="adminEmail" placeholder="Nhập tài khoản Admin" type="text"/></div>
 <div class="field" style="margin-top:9px"><label for="adminPass">Mật khẩu</label><input autocomplete="current-password" id="adminPass" placeholder="Nhập mật khẩu Admin" type="password"/></div>
 <button class="btn btn-dark" id="adminLoginBtn" style="margin-top:12px">Đăng nhập quản trị</button>
@@ -343,15 +343,14 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 <script>
 const STORE='dvx50_bookings_v1', PASS='dvx50_admin_hash_v1';
 // Dán URL Worker Telegram sau khi triển khai. Không đặt BOT TOKEN trong HTML vì khách có thể xem được.
-const TELEGRAM_ENDPOINT='https://nh-xe-l-u-l-ng.luuhuyluong23111999.workers.dev';
+const TELEGRAM_ENDPOINT='https://YOUR-WORKER.your-subdomain.workers.dev';
 // CẤU HÌNH FIREBASE: điền thông tin Web App trong Firebase Console → Project settings → Your apps.
 const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM",
-  authDomain: "nhaxeluuluong.firebaseapp.com",
-  projectId: "nhaxeluuluong",
-  storageBucket: "nhaxeluuluong.firebasestorage.app",
-  messagingSenderId: "201528606512",
-  appId: "1:201528606512:web:348a6a2d20c4327ff712f5"};
+ apiKey: 'YOUR_FIREBASE_API_KEY',
+ authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
+ projectId: 'YOUR_PROJECT_ID',
+ appId: 'YOUR_FIREBASE_APP_ID'
+};
 let fbAuth=null, fbDb=null, firebaseConfigured=false, adminUser=null;
 try {
  if(window.firebase && FIREBASE_CONFIG.apiKey!=='YOUR_FIREBASE_API_KEY' && FIREBASE_CONFIG.projectId!=='YOUR_PROJECT_ID') {
@@ -774,30 +773,19 @@ $('adminClose').onclick=()=>$('adminModal').classList.remove('show');
 $('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))$('adminModal').classList.remove('show')});
 $('adminLoginBtn').onclick=async()=>{
  const email=$('adminEmail').value.trim(),pass=$('adminPass').value;
- if(!email||!pass){showStatus($('adminMsg'),'Vui lòng nhập email và mật khẩu Admin.','err');return}
- if(!firebaseConfigured||!fbAuth||!fbDb){
-  showStatus($('adminMsg'),'Firebase chưa kết nối. Vui lòng kiểm tra cấu hình Firebase trước khi đăng nhập.','err');
+ if(!email||!pass){showStatus($('adminMsg'),'Vui lòng nhập tài khoản và mật khẩu Admin.','err');return}
+ if(!firebaseConfigured){
+  // Tài khoản demo chạy độc lập, không cần Firebase. Chỉ phù hợp bản thử nghiệm/cục bộ.
+  if(email.trim()==='admin' && pass==='LuuLuong@2027'){
+   adminUser={local:true,uid:'local-admin'};
+   $('adminLogin').style.display='none';$('adminPanel').style.display='block';await renderAdmin();
+  } else showStatus($('adminMsg'),'Sai tài khoản hoặc mật khẩu. Vui lòng thử lại.','err');
   return;
  }
- const loginBtn=$('adminLoginBtn');loginBtn.disabled=true;
  try {
-  const cred=await fbAuth.signInWithEmailAndPassword(email,pass);
-  const adminDoc=await fbDb.collection('admins').doc(cred.user.uid).get();
-  if(!adminDoc.exists||adminDoc.data()?.role!=='admin'){
-   await fbAuth.signOut();
-   adminUser=null;
-   showStatus($('adminMsg'),'Tài khoản này chưa được cấp quyền quản trị.','err');
-   return;
-  }
-  adminUser=cred.user;
-  $('adminLogin').style.display='none';$('adminPanel').style.display='block';
-  await renderAdmin();
- } catch(err){
-  if(fbAuth.currentUser){try{await fbAuth.signOut()}catch(_){} }
-  adminUser=null;
-  showStatus($('adminMsg'),'Đăng nhập không thành công. Kiểm tra email, mật khẩu, quyền Admin và Firestore Rules.','err');
-  console.error('Admin login:',err);
- } finally {loginBtn.disabled=false;}
+  const cred=await fbAuth.signInWithEmailAndPassword(email,pass);adminUser=cred.user;
+  $('adminLogin').style.display='none';$('adminPanel').style.display='block';await renderAdmin();
+ } catch(err){showStatus($('adminMsg'),'Đăng nhập không thành công: '+(err.message||'Kiểm tra email/mật khẩu.'),'err');}
 };
 async function renderAdmin(){
  renderAdminReviews();
@@ -817,7 +805,7 @@ async function renderAdmin(){
  if(!firebaseConfigured||!adminUser){$('bookingCount').textContent='Chưa kết nối';list.textContent='Chưa có kết nối Firebase/Admin.';return}
  try {
   const snap=await fbDb.collection('bookings').orderBy('created','desc').limit(300).get();
-  const orders=snap.docs.map(d=>({...d.data(),_docId:d.id}));
+  const orders=snap.docs.map(d=>d.data());
   $('bookingCount').textContent=orders.length+' đơn đặt xe (tối đa 300 đơn gần nhất)';list.innerHTML='';
   if(!orders.length){list.innerHTML='<p class="sub">Chưa có đơn đặt xe nào.</p>';return}
   orders.forEach(o=>{
@@ -828,12 +816,12 @@ async function renderAdmin(){
    div.appendChild(p);
    if(o.currentLat&&o.currentLng){const a=document.createElement('a');a.className='btn btn-gold';a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.currentLat+','+o.currentLng)}`;a.target='_blank';a.rel='noopener';a.textContent='📍 MỞ VỊ TRÍ KHÁCH TRÊN GOOGLE MAPS';a.style.margin='8px 0';div.appendChild(a);}
    const status=document.createElement('select');['Đã tiếp nhận chuyến','Chờ lái xe nhận','Chờ báo giá','Đã xác nhận','Đang thực hiện','Hoàn thành','Đã hủy'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;if(o.status===v)op.selected=true;status.appendChild(op)});
-   status.onchange=async()=>{status.disabled=true;try{await fbDb.collection('bookings').doc(o._docId||o.id||o.code).update({status:status.value,statusUpdated:new Date().toISOString()});o.status=status.value;}catch(err){alert('Không cập nhật được trạng thái: '+(err.message||''));status.value=o.status;}finally{status.disabled=false;}};
-   div.appendChild(status);const customerNote=document.createElement('textarea');customerNote.placeholder='Ghi chú gửi khách hàng (khách sẽ thấy khi tra cứu lịch sử)';customerNote.value=o.customerNote||'';customerNote.style.width='100%';customerNote.style.marginTop='8px';const saveCustomerNote=document.createElement('button');saveCustomerNote.type='button';saveCustomerNote.className='btn btn-gold';saveCustomerNote.textContent='LƯU GHI CHÚ CHO KHÁCH';saveCustomerNote.onclick=async()=>{saveCustomerNote.disabled=true;try{await fbDb.collection('bookings').doc(o._docId||o.id||o.code).update({customerNote:customerNote.value.trim(),customerNoteUpdated:new Date().toISOString()});o.customerNote=customerNote.value.trim();saveCustomerNote.textContent='ĐÃ LƯU';}catch(err){alert('Không lưu được ghi chú: '+(err.message||''));}finally{saveCustomerNote.disabled=false;}};div.appendChild(customerNote);div.appendChild(saveCustomerNote);list.appendChild(div);
+   status.onchange=async()=>{status.disabled=true;try{await fbDb.collection('bookings').doc(o.code).update({status:status.value,statusUpdated:new Date().toISOString()});o.status=status.value;}catch(err){alert('Không cập nhật được trạng thái: '+(err.message||''));status.value=o.status;}finally{status.disabled=false;}};
+   div.appendChild(status);const customerNote=document.createElement('textarea');customerNote.placeholder='Ghi chú gửi khách hàng (khách sẽ thấy khi tra cứu lịch sử)';customerNote.value=o.customerNote||'';customerNote.style.width='100%';customerNote.style.marginTop='8px';const saveCustomerNote=document.createElement('button');saveCustomerNote.type='button';saveCustomerNote.className='btn btn-gold';saveCustomerNote.textContent='LƯU GHI CHÚ CHO KHÁCH';saveCustomerNote.onclick=async()=>{saveCustomerNote.disabled=true;try{await fbDb.collection('bookings').doc(o.id||o.code).update({customerNote:customerNote.value.trim(),customerNoteUpdated:new Date().toISOString()});o.customerNote=customerNote.value.trim();saveCustomerNote.textContent='ĐÃ LƯU';}catch(err){alert('Không lưu được ghi chú: '+(err.message||''));}finally{saveCustomerNote.disabled=false;}};div.appendChild(customerNote);div.appendChild(saveCustomerNote);list.appendChild(div);
   });
  } catch(err){$('bookingCount').textContent='Lỗi tải đơn';list.textContent='Không tải được lịch sử. Kiểm tra Firestore Rules và quyền Admin: '+(err.message||'');}
 }
-$('adminLogout').onclick=async()=>{if(fbAuth && firebaseConfigured)await fbAuth.signOut();adminUser=null;$('adminPanel').style.display='none';$('adminLogin').style.display='block';$('adminEmail').value='';$('adminPass').value='';};
+$('adminLogout').onclick=async()=>{if(fbAuth && firebaseConfigured)await fbAuth.signOut();adminUser=null;$('adminPanel').style.display='none';$('adminLogin').style.display='block';$('adminPass').value=''};
 const today=new Date();$('date').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 updatePrice();
 
