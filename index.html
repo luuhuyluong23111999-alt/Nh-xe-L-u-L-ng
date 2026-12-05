@@ -344,10 +344,6 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 const STORE='dvx50_bookings_v1', PASS='dvx50_admin_hash_v1';
 // Dán URL Worker Telegram sau khi triển khai. Không đặt BOT TOKEN trong HTML vì khách có thể xem được.
 const TELEGRAM_ENDPOINT='https://YOUR-WORKER.your-subdomain.workers.dev';
-// Nhập các hàm cần thiết từ các SDK cần thiết
-import { initializeApp } from "firebase/app" ;   
-// Việc cần làm: Thêm SDK cho các sản phẩm Firebase mà bạn muốn sử dụng
-// https://firebase.google.com/docs/web/setup#available-libraries
 
 // Cấu hình Firebase của ứng dụng web của bạn
 const firebaseConfig = { 
@@ -359,8 +355,6 @@ const firebaseConfig = {
   appId : "1:201528606512:web:31e8fd617f25adddf712f5" 
 };
 
-// Khởi tạo Firebase
-const app = initializeApp ( firebaseConfig );
 let fbAuth=null, fbDb=null, firebaseConfigured=false, adminUser=null;
 try {
  if(window.firebase && FIREBASE_CONFIG.apiKey!=='YOUR_FIREBASE_API_KEY' && FIREBASE_CONFIG.projectId!=='YOUR_PROJECT_ID') {
