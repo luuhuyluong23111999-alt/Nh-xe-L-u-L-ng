@@ -887,22 +887,25 @@ $('llExportTrips')?.addEventListener('click',async()=>{const rows=await llCurren
 // Cập nhật ghi nhận trạng thái để khách thấy thông báo mới trong lần tra cứu tiếp theo.
 document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.target.tagName==='SELECT'){const card=e.target.closest('.adminrow');if(card){const note=card.querySelector('textarea');if(note&&!note.value.trim())note.placeholder='Có thể ghi thông báo cho khách tại đây (ví dụ: Nhà xe đã xác nhận chuyến).'}}},true);
 }
+</script>
+
 <script>
 (()=>{const c=document.getElementById('tetFireworks');if(!c)return;const ctx=c.getContext('2d');let w=0,h=0,parts=[],rockets=[],last=0;const colors=['#ffd76a','#ff4f6d','#7ee7ff','#ffffff','#ff9f43','#ff6bd6'];function resize(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0)}function burst(x,y){const color=colors[Math.floor(Math.random()*colors.length)],n=42+Math.random()*22;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*3.7;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:45+Math.random()*35,max:80,color,size:1+Math.random()*2})}}function launch(){rockets.push({x:Math.random()*w,y:h+8,vx:(Math.random()-.5)*1.2,vy:-4-Math.random()*2.2,target:h*(.18+Math.random()*.42),color:colors[Math.floor(Math.random()*colors.length)]})}function frame(t){ctx.clearRect(0,0,w,h);if(t-last>1250){launch();if(Math.random()>.55)launch();last=t}rockets=rockets.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy+=.035;ctx.fillStyle=r.color;ctx.shadowBlur=12;ctx.shadowColor=r.color;ctx.fillRect(r.x,r.y,2,7);ctx.shadowBlur=0;if(r.y<=r.target){burst(r.x,r.y);return false}return true});parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=9;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame)}resize();addEventListener('resize',resize);requestAnimationFrame(frame)})();
 </script>
+
+<script>
 (()=>{
  const layer=document.getElementById('tetFallLayer');
  if(layer){
   const symbols=['🌸','🌼','🌺','✨','🟡'];
   for(let i=0;i<7;i++){const e=document.createElement('span');e.className='tet-petal';e.textContent=symbols[i%symbols.length];e.style.setProperty('--x',(Math.random()*100)+'%');e.style.setProperty('--s',(12+Math.random()*14)+'px');e.style.setProperty('--d',(12+Math.random()*17)+'s');e.style.setProperty('--delay',(-Math.random()*25)+'s');e.style.setProperty('--drift',(-90+Math.random()*180)+'px');layer.appendChild(e)}
  }
- // Giam mat do hieu ung: giu hoa roi, tat lop phao hoa toan man hinh.
  const c=document.getElementById('tetGlobalFireworks');if(!c)return;
  const ctx=c.getContext('2d');if(!ctx)return;
  let w=0,h=0,rockets=[],sparks=[],last=0,frameNo=0;
  const colors=['#ffd34e','#ff3158','#fff4c2','#ff8c27','#ff54c8','#55dcff'];
  function resize(){const d=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0)}
- function launch(){const x=w*(.12+Math.random()*.76);rockets.push({x,y:h+8,vx:(Math.random()-.5)*1.3,vy:- (5+Math.random()*2.8),target:h*(.14+Math.random()*.42),color:colors[Math.random()*colors.length|0],trail:[]})}
+ function launch(){const x=w*(.12+Math.random()*.76);rockets.push({x,y:h+8,vx:(Math.random()-.5)*1.3,vy:-(5+Math.random()*2.8),target:h*(.14+Math.random()*.42),color:colors[Math.random()*colors.length|0],trail:[]})}
  function burst(x,y,color){const n=58+(Math.random()*28|0);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*4.1;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:48+Math.random()*35,max:83,color,size:1+Math.random()*2.2})}}
  function tick(t){ctx.clearRect(0,0,w,h);if(t-last>1450){launch();if(Math.random()>.65)launch();last=t}
   rockets=rockets.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy+=.035;ctx.save();ctx.globalAlpha=.95;ctx.strokeStyle=r.color;ctx.shadowColor=r.color;ctx.shadowBlur=14;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(r.x,r.y+12);ctx.lineTo(r.x-r.vx*2,r.y+25);ctx.stroke();ctx.restore();if(r.y<=r.target){burst(r.x,r.y,r.color);return false}return true});
@@ -912,9 +915,10 @@ document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.ta
  resize();window.addEventListener('resize',resize,{passive:true});launch();launch();requestAnimationFrame(tick);
 })();
 </script>
+
+<script>
 (()=>{
   function initScrollEffects(){
-    // Chon cac khoi thuc su co trong giao dien Luu Luong (khong phu thuoc the main).
     const selectors = [
       '.grid > .card', '.grid .addressbox', '.grid .pricebox',
       '.grid .eyebrow', '.grid .contactline', '.grid .admin-access',
@@ -931,7 +935,6 @@ document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.ta
     });
     document.documentElement.classList.add('reveal-ready');
     const show = el => el.classList.add('is-visible');
-    // Fallback cuon trang: hoat dong ca khi IntersectionObserver bi chan.
     let ticking = false;
     function checkVisible(){
       const vh = window.innerHeight || document.documentElement.clientHeight;
@@ -952,20 +955,20 @@ document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.ta
       unique.forEach(el=>observer.observe(el));
     }
     checkVisible();
-    // Dam bao noi dung khong bi an neu JS hoac observer gap loi.
     window.setTimeout(()=>unique.forEach(el=>{if(!el.classList.contains('is-visible') && !('IntersectionObserver' in window)) show(el);}),2500);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initScrollEffects,{once:true});
   else initScrollEffects();
 })();
 </script>
+
 <style>
-/* Phao hoa kich hoat theo thao tac cuon trang */
 #llScrollFireworks{position:fixed;inset:0;width:100vw;height:100vh;z-index:79;pointer-events:none;display:block}
 </style>
+
 <script>
 (()=>{
- return; // Tat phao hoa khi cuon trang de giao dien nhe va de nhin hon.
+ return;
  const canvas=document.createElement('canvas'); canvas.id='llScrollFireworks'; canvas.setAttribute('aria-hidden','true');
  document.body.appendChild(canvas);
  const ctx=canvas.getContext('2d'); if(!ctx)return;
@@ -976,11 +979,78 @@ document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.ta
  function tick(){ctx.clearRect(0,0,w,h);for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.035;p.life--;ctx.globalAlpha=Math.max(0,p.life/ p.max);ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)}ctx.globalAlpha=1;ctx.shadowBlur=0;if(particles.length){raf=requestAnimationFrame(tick)}else{raf=0}}
  function start(){if(!raf)raf=requestAnimationFrame(tick)}
  function onScroll(){const y=window.scrollY,delta=Math.abs(y-lastY);lastY=y;const now=performance.now();if(delta<3||now-lastBurst<95)return;lastBurst=now;
-   // Cuon xuong: phao no lien tiep o vung man hinh vua di vao; cuon len van co phao nhung nhe hon.
    const count=Math.min(3,Math.max(1,Math.ceil(delta/95)));for(let i=0;i<count;i++){const x=w*(.14+Math.random()*.72),y0=h*(.20+Math.random()*.58);burst(x,y0,delta>150?1.15:.9)}start();
  }
  resize();addEventListener('resize',resize,{passive:true});addEventListener('scroll',onScroll,{passive:true});
- // Phao chao mung khi vao trang; sau do chi kich hoat khi nguoi dung vuot.
+})();
+</script>
+
+<script>
+(function () {
+  const TELEGRAM_BOT_TOKEN = "8986440391:AAE8CyNSDZra6ZgqP0Vute67n9VxO40gh54";
+  const TELEGRAM_CHAT_ID = "7729221768";
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  async function sendTelegram(text) {
+    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: text,
+          parse_mode: "HTML"
+        })
+      });
+      const data = await res.json();
+      if (!data.ok) console.error("Telegram báo lỗi:", data);
+    } catch (err) {
+      console.error("Lỗi kết nối Telegram:", err);
+    }
+  }
+
+  function formatFormData(form, title) {
+    const lines = [`<b>${title}</b>`, "━━━━━━━━━━━━━━━━━━"];
+    const fields = form.querySelectorAll("input, select, textarea");
+
+    fields.forEach((el) => {
+      if (el.type === "submit" || el.type === "button" || el.type === "hidden") return;
+      if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
+
+      const val = (el.value || "").trim();
+      if (!val) return;
+
+      const labelEl = el.id ? form.querySelector(`label[for="${el.id}"]`) : null;
+      const label = labelEl
+        ? labelEl.textContent.trim()
+        : (el.placeholder || el.name || el.id || "Thông tin");
+      lines.push(`• <b>${escapeHtml(label)}:</b> ${escapeHtml(val)}`);
+    });
+
+    lines.push("━━━━━━━━━━━━━━━━━━");
+    lines.push(`⏰ <i>${new Date().toLocaleString("vi-VN")}</i>`);
+    return lines.join("\n");
+  }
+
+  document.addEventListener("submit", function (e) {
+    const form = e.target;
+    if (!form || form.tagName !== "FORM") return;
+
+    if (form.id === "llReviewForm") {
+      sendTelegram(formatFormData(form, "⭐ ĐÁNH GIÁ MỚI - NHÀ XE LƯU LƯƠNG"));
+    } else {
+      sendTelegram(formatFormData(form, "🚗 ĐƠN ĐẶT XE MỚI - NHÀ XE LƯU LƯƠNG"));
+    }
+  }, true);
+})();
+</script> // Phao chao mung khi vao trang; sau do chi kich hoat khi nguoi dung vuot.
  setTimeout(()=>{burst(w*.28,h*.28,1);burst(w*.72,h*.36,1);start()},450);
 })();
 </script>
