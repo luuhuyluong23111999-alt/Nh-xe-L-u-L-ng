@@ -346,13 +346,12 @@ const STORE='dvx50_bookings_v1', PASS='dvx50_admin_hash_v1';
 const TELEGRAM_ENDPOINT='https://nh-xe-l-u-l-ng.luuhuyluong23111999.workers.dev';
 // CẤU HÌNH FIREBASE: điền thông tin Web App trong Firebase Console → Project settings → Your apps.
 const FIREBASE_CONFIG = {
- apiKey: "AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM",
+  apiKey: "AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM",
   authDomain: "nhaxeluuluong.firebaseapp.com",
   projectId: "nhaxeluuluong",
   storageBucket: "nhaxeluuluong.firebasestorage.app",
   messagingSenderId: "201528606512",
-  appId: "1:201528606512:web:348a6a2d20c4327ff712f5"
-};
+  appId: "1:201528606512:web:348a6a2d20c4327ff712f5"};
 let fbAuth=null, fbDb=null, firebaseConfigured=false, adminUser=null;
 try {
  if(window.firebase && FIREBASE_CONFIG.apiKey!=='YOUR_FIREBASE_API_KEY' && FIREBASE_CONFIG.projectId!=='YOUR_PROJECT_ID') {
