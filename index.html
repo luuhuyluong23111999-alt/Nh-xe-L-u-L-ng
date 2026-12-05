@@ -343,13 +343,15 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 <script>
 const STORE='dvx50_bookings_v1', PASS='dvx50_admin_hash_v1';
 // Dán URL Worker Telegram sau khi triển khai. Không đặt BOT TOKEN trong HTML vì khách có thể xem được.
-const TELEGRAM_ENDPOINT='https://YOUR-WORKER.your-subdomain.workers.dev';
+const TELEGRAM_ENDPOINT='https://nh-xe-l-u-l-ng.luuhuyluong23111999.workers.dev';
 // CẤU HÌNH FIREBASE: điền thông tin Web App trong Firebase Console → Project settings → Your apps.
 const FIREBASE_CONFIG = {
- apiKey: 'YOUR_FIREBASE_API_KEY',
- authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
- projectId: 'YOUR_PROJECT_ID',
- appId: 'YOUR_FIREBASE_APP_ID'
+ apiKey: "AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM",
+  authDomain: "nhaxeluuluong.firebaseapp.com",
+  projectId: "nhaxeluuluong",
+  storageBucket: "nhaxeluuluong.firebasestorage.app",
+  messagingSenderId: "201528606512",
+  appId: "1:201528606512:web:348a6a2d20c4327ff712f5"
 };
 let fbAuth=null, fbDb=null, firebaseConfigured=false, adminUser=null;
 try {
