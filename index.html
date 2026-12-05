@@ -344,16 +344,23 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 const STORE='dvx50_bookings_v1', PASS='dvx50_admin_hash_v1';
 // Dán URL Worker Telegram sau khi triển khai. Không đặt BOT TOKEN trong HTML vì khách có thể xem được.
 const TELEGRAM_ENDPOINT='https://YOUR-WORKER.your-subdomain.workers.dev';
-// CẤU HÌNH FIREBASE: điền thông tin Web App trong Firebase Console → Project settings → Your apps.
-const FIREBASE_CONFIG = {
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM",
   authDomain: "nhaxeluuluong.firebaseapp.com",
   projectId: "nhaxeluuluong",
   storageBucket: "nhaxeluuluong.firebasestorage.app",
   messagingSenderId: "201528606512",
-  appId: "1:201528606512:web:348a6a2d20c4327ff712f5"
+  appId: "1:201528606512:web:31e8fd617f25adddf712f5"
 };
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
 let fbAuth=null, fbDb=null, firebaseConfigured=false, adminUser=null;
 try {
  if(window.firebase && FIREBASE_CONFIG.apiKey!=='YOUR_FIREBASE_API_KEY' && FIREBASE_CONFIG.projectId!=='YOUR_PROJECT_ID') {
