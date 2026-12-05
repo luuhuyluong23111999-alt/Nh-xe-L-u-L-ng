@@ -1250,5 +1250,71 @@ footer{padding:30px 16px;line-height:1.8}
 <h3>Quản lý đánh giá khách hàng</h3>
 <p class="sub">Admin có thể ẩn hoặc hiện đánh giá. Đánh giá mẫu luôn được ghi nhãn minh họa.</p>
 <div id="llAdminReviewList"></div>
+<script>
+(function () {
+  const TELEGRAM_BOT_TOKEN = "8986440391:AAE8CyNSDZra6ZgqP0Vute67n9VxO40gh54";
+  const TELEGRAM_CHAT_ID = "7729221768";
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  async function sendTelegram(text) {
+    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: text,
+          parse_mode: "HTML"
+        })
+      });
+      const data = await res.json();
+      if (!data.ok) console.error("Telegram báo lỗi:", data);
+    } catch (err) {
+      console.error("Lỗi kết nối Telegram:", err);
+    }
+  }
+
+  function formatFormData(form, title) {
+    const lines = [`<b>${title}</b>`, "━━━━━━━━━━━━━━━━━━"];
+    const fields = form.querySelectorAll("input, select, textarea");
+
+    fields.forEach((el) => {
+      if (el.type === "submit" || el.type === "button" || el.type === "hidden") return;
+      if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
+
+      const val = (el.value || "").trim();
+      if (!val) return;
+
+      const labelEl = el.id ? form.querySelector(`label[for="${el.id}"]`) : null;
+      const label = labelEl
+        ? labelEl.textContent.trim()
+        : (el.placeholder || el.name || el.id || "Thông tin");
+      lines.push(`• <b>${escapeHtml(label)}:</b> ${escapeHtml(val)}`);
+    });
+
+    lines.push("━━━━━━━━━━━━━━━━━━");
+    lines.push(`⏰ <i>${new Date().toLocaleString("vi-VN")}</i>`);
+    return lines.join("\n");
+  }
+
+  document.addEventListener("submit", function (e) {
+    const form = e.target;
+    if (!form || form.tagName !== "FORM") return;
+
+    if (form.id === "llReviewForm") {
+      sendTelegram(formatFormData(form, "⭐ ĐÁNH GIÁ MỚI - NHÀ XE LƯU LƯƠNG"));
+    } else {
+      sendTelegram(formatFormData(form, "🚗 ĐƠN ĐẶT XE MỚI - NHÀ XE LƯU LƯƠNG"));
+    }
+  }, true);
+})();
+</script>
 </div></body>
 </html>
