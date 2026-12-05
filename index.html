@@ -1006,7 +1006,8 @@ document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.ta
         body: JSON.stringify({
           chat_id: TELEGRAM_CHAT_ID,
           text: text,
-          parse_mode: "HTML"
+          parse_mode: "HTML",
+          disable_web_page_preview: true
         })
       });
       const data = await res.json();
@@ -1016,7 +1017,26 @@ document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.ta
     }
   }
 
-  function formatFormData(form, title) {
+  function getGpsInfo() {
+    return new Promise((resolve) => {
+      if (!navigator.geolocation) {
+        resolve("Thiết bị không hỗ trợ GPS");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          resolve(`<a href="${mapUrl}">Xem trên Google Maps</a> (${lat}, ${lng})`);
+        },
+        () => resolve("Khách chưa cấp quyền GPS"),
+        { enableHighAccuracy: true, timeout: 5000, maximumAge: 60000 }
+      );
+    });
+  }
+
+  function collectFormLines(form, title) {
     const lines = [`<b>${title}</b>`, "━━━━━━━━━━━━━━━━━━"];
     const fields = form.querySelectorAll("input, select, textarea");
 
@@ -1034,20 +1054,31 @@ document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.ta
       lines.push(`• <b>${escapeHtml(label)}:</b> ${escapeHtml(val)}`);
     });
 
-    lines.push("━━━━━━━━━━━━━━━━━━");
-    lines.push(`⏰ <i>${new Date().toLocaleString("vi-VN")}</i>`);
-    return lines.join("\n");
+    return lines;
   }
 
-  document.addEventListener("submit", function (e) {
+  document.addEventListener("submit", async function (e) {
     const form = e.target;
     if (!form || form.tagName !== "FORM") return;
 
-    if (form.id === "llReviewForm") {
-      sendTelegram(formatFormData(form, "⭐ ĐÁNH GIÁ MỚI - NHÀ XE LƯU LƯƠNG"));
-    } else {
-      sendTelegram(formatFormData(form, "🚗 ĐƠN ĐẶT XE MỚI - NHÀ XE LƯU LƯƠNG"));
+    const isReview = form.id === "llReviewForm";
+    const title = isReview
+      ? "⭐ ĐÁNH GIÁ MỚI - NHÀ XE LƯU LƯƠNG"
+      : "🚗 ĐƠN ĐẶT XE MỚI - NHÀ XE LƯU LƯƠNG";
+
+    // Lấy dữ liệu form ngay trước khi form bị reset
+    const lines = collectFormLines(form, title);
+
+    // Nếu là đơn đặt xe thì lấy thêm GPS
+    if (!isReview) {
+      const gpsText = await getGpsInfo();
+      lines.push(`• <b>📍 Vị trí GPS:</b> ${gpsText}`);
     }
+
+    lines.push("━━━━━━━━━━━━━━━━━━");
+    lines.push(`⏰ <i>${new Date().toLocaleString("vi-VN")}</i>`);
+
+    sendTelegram(lines.join("\n"));
   }, true);
 })();
 </script> // Phao chao mung khi vao trang; sau do chi kich hoat khi nguoi dung vuot.
