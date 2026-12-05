@@ -844,7 +844,13 @@ async function renderAdmin(){
   });
  } catch(err){$('bookingCount').textContent='Lỗi tải đơn';list.textContent='Không tải được lịch sử. Kiểm tra Firestore Rules và quyền Admin: '+(err.message||'');}
 }
-$('adminLogout').onclick=async()=>{if(fbAuth && firebaseConfigured)await fbAuth.signOut();adminUser=null;$('adminPanel').style.display='none';$('adminLogin').style.display='block';$('adminPass').value=''};
+($('adminLogout') || {}).onclick = async () => {
+  if (fbAuth && firebaseConfigured) await fbAuth.signOut();
+  adminUser = null;
+  if ($('adminPanel')) $('adminPanel').style.display = 'none';
+  if ($('adminLogin')) $('adminLogin').style.display = 'block';
+  if ($('adminPass')) $('adminPass').value = '';
+};
 const today=new Date();$('date').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 updatePrice();
 
