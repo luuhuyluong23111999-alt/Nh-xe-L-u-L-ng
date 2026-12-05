@@ -887,11 +887,9 @@ $('llExportTrips')?.addEventListener('click',async()=>{const rows=await llCurren
 // Cập nhật ghi nhận trạng thái để khách thấy thông báo mới trong lần tra cứu tiếp theo.
 document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.target.tagName==='SELECT'){const card=e.target.closest('.adminrow');if(card){const note=card.querySelector('textarea');if(note&&!note.value.trim())note.placeholder='Có thể ghi thông báo cho khách tại đây (ví dụ: Nhà xe đã xác nhận chuyến).'}}},true);
 }
-</script>
 <script>
 (()=>{const c=document.getElementById('tetFireworks');if(!c)return;const ctx=c.getContext('2d');let w=0,h=0,parts=[],rockets=[],last=0;const colors=['#ffd76a','#ff4f6d','#7ee7ff','#ffffff','#ff9f43','#ff6bd6'];function resize(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0)}function burst(x,y){const color=colors[Math.floor(Math.random()*colors.length)],n=42+Math.random()*22;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*3.7;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:45+Math.random()*35,max:80,color,size:1+Math.random()*2})}}function launch(){rockets.push({x:Math.random()*w,y:h+8,vx:(Math.random()-.5)*1.2,vy:-4-Math.random()*2.2,target:h*(.18+Math.random()*.42),color:colors[Math.floor(Math.random()*colors.length)]})}function frame(t){ctx.clearRect(0,0,w,h);if(t-last>1250){launch();if(Math.random()>.55)launch();last=t}rockets=rockets.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy+=.035;ctx.fillStyle=r.color;ctx.shadowBlur=12;ctx.shadowColor=r.color;ctx.fillRect(r.x,r.y,2,7);ctx.shadowBlur=0;if(r.y<=r.target){burst(r.x,r.y);return false}return true});parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=9;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(frame)}resize();addEventListener('resize',resize);requestAnimationFrame(frame)})();
 </script>
-<script>
 (()=>{
  const layer=document.getElementById('tetFallLayer');
  if(layer){
@@ -914,7 +912,6 @@ document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.ta
  resize();window.addEventListener('resize',resize,{passive:true});launch();launch();requestAnimationFrame(tick);
 })();
 </script>
-<script>
 (()=>{
   function initScrollEffects(){
     // Chon cac khoi thuc su co trong giao dien Luu Luong (khong phu thuoc the main).
