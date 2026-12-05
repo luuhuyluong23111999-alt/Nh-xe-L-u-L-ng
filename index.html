@@ -346,7 +346,7 @@ const STORE='dvx50_bookings_v1', PASS='dvx50_admin_hash_v1';
 const TELEGRAM_ENDPOINT='https://nh-xe-l-u-l-ng.luuhuyluong23111999.workers.dev';
 // CẤU HÌNH FIREBASE: điền thông tin Web App trong Firebase Console → Project settings → Your apps.
 const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM",
+ apiKey: "AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM",
   authDomain: "nhaxeluuluong.firebaseapp.com",
   projectId: "nhaxeluuluong",
   storageBucket: "nhaxeluuluong.firebasestorage.app",
@@ -776,9 +776,6 @@ $('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))$('ad
 $('adminLoginBtn').onclick=async()=>{
  const email=$('adminEmail').value.trim(),pass=$('adminPass').value;
  if(!email||!pass){showStatus($('adminMsg'),'Vui lòng nhập tài khoản và mật khẩu Admin.','err');return}
- if(!firebaseConfigured){
-  // Tài khoản demo chạy độc lập, không cần Firebase. Chỉ phù hợp bản thử nghiệm/cục bộ.
-  if(email.trim()==='admin' && pass==='LuuLuong@2027'){
    adminUser={local:true,uid:'local-admin'};
    $('adminLogin').style.display='none';$('adminPanel').style.display='block';await renderAdmin();
   } else showStatus($('adminMsg'),'Sai tài khoản hoặc mật khẩu. Vui lòng thử lại.','err');
