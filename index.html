@@ -1235,4 +1235,30 @@ footer{padding:30px 16px;line-height:1.8}
 <p class="sub">Admin có thể ẩn hoặc hiện đánh giá. Đánh giá mẫu luôn được ghi nhãn minh họa.</p>
 <div id="llAdminReviewList"></div>
 </div></body>
+<!-- Kết nối Firebase SDK (v11) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+  // Cấu hình Firebase của Nhà Xe Lưu Lương
+  const firebaseConfig = {
+    apiKey: "AIzaSyBFqkA3UEjygObO_nImpsAd2y8G3T382WM",
+    authDomain: "nhaxeluuluong.firebaseapp.com",
+    projectId: "nhaxeluuluong",
+    storageBucket: "nhaxeluuluong.firebasestorage.app",
+    messagingSenderId: "201528606512",
+    appId: "1:201528606512:web:31e8fd617f25adddf712f5"
+  };
+
+  // Khởi tạo Firebase và Firestore
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Đưa ra biến toàn cục (window) để các đoạn <script> khác trong trang dùng được
+  window.firebaseApp = app;
+  window.firebaseDb = db;
+  window.firebaseFirestore = { collection, addDoc, getDocs, serverTimestamp };
+
+  console.log("✅ Đã kết nối Firebase thành công:", app.name);
+</script>
 </html>
