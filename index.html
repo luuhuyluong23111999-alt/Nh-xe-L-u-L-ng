@@ -251,6 +251,19 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 <div aria-label="Lời chúc Tết 2027" class="tet-marquee"><span>🎆 CHÚC MỪNG NĂM MỚI 2027 ✦ XE GHÉP LƯU LƯƠNG ✦ AN KHANG THỊNH VƯỢNG ✦ VẠN DẶM BÌNH AN ✦ ĐỒNG HÀNH CÙNG BẠN TRÊN MỌI NẺO ĐƯỜNG 🧧</span></div>
 </section>
 
+<section aria-label="Thống kê hoạt động Nhà Xe Lưu Lương" id="llPublicStats">
+<div class="ll-public-stats-wrap">
+<div class="ll-public-stats-heading">📊 HOẠT ĐỘNG NHÀ XE LƯU LƯƠNG</div>
+
+<div class="ll-stats">
+<div class="ll-stat ll-stat-orders"><div aria-hidden="true" class="ll-stat-icon">🚘</div><div class="ll-stat-copy"><span>YÊU CẦU ĐẶT XE</span><b data-value="0" id="llStatOrders">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
+<div class="ll-stat ll-stat-clicks"><div aria-hidden="true" class="ll-stat-icon">🔗</div><div class="ll-stat-copy"><span>LƯỢT NHẤN LIÊN KẾT</span><b data-value="0" id="llStatClicks">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
+<div class="ll-stat ll-stat-done"><div aria-hidden="true" class="ll-stat-icon">🏆</div><div class="ll-stat-copy"><span>CHUYẾN HOÀN THÀNH</span><b data-value="0" id="llStatDone">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
+</div>
+<small>Số liệu minh họa để tạo hiệu ứng nhảy số, không phải thống kê vận hành thực tế.</small>
+</div>
+</section>
+
 <main>
 <div class="grid"><section class="card" id="datxe">
 <div class="section-title"><b>01</b><div><h2>Thông tin đặt xe</h2><div class="sub" style="margin:0">Điền thông tin để gửi yêu cầu chuyến đi.</div></div></div>
@@ -1283,18 +1296,7 @@ footer{padding:30px 16px;line-height:1.8}
  renderReviews();
 })();
 </script>
-<section aria-label="Thống kê hoạt động Nhà Xe Lưu Lương" id="llPublicStats">
-<div class="ll-public-stats-wrap">
-<div class="ll-public-stats-heading">📊 HOẠT ĐỘNG NHÀ XE LƯU LƯƠNG</div>
-
-<div class="ll-stats">
-<div class="ll-stat ll-stat-orders"><div aria-hidden="true" class="ll-stat-icon">🚘</div><div class="ll-stat-copy"><span>YÊU CẦU ĐẶT XE</span><b data-value="0" id="llStatOrders">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
-<div class="ll-stat ll-stat-clicks"><div aria-hidden="true" class="ll-stat-icon">🔗</div><div class="ll-stat-copy"><span>LƯỢT NHẤN LIÊN KẾT</span><b data-value="0" id="llStatClicks">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
-<div class="ll-stat ll-stat-done"><div aria-hidden="true" class="ll-stat-icon">🏆</div><div class="ll-stat-copy"><span>CHUYẾN HOÀN THÀNH</span><b data-value="0" id="llStatDone">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
-</div>
-<small>Số liệu minh họa để tạo hiệu ứng nhảy số, không phải thống kê vận hành thực tế.</small>
-</div>
-</section><section aria-label="Đánh giá chuyến đi" id="llReviews">
+<section aria-label="Đánh giá chuyến đi" id="llReviews">
 <div class="ll-reviews-wrap">
 <div class="ll-reviews-title">⭐ ĐÁNH GIÁ CHUYẾN ĐI</div>
 <p class="ll-reviews-intro">Nhà xe rất mong nhận được góp ý chân thực để phục vụ quý khách tốt hơn.</p>
