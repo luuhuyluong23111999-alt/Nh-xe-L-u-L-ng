@@ -123,6 +123,14 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 
 /* Chính sách bảo mật dạng mở rộng từng mục */
 .ll-policy-item{border:1px solid rgba(212,170,80,.35);border-radius:12px;margin:9px 0;background:rgba(255,255,255,.035);overflow:hidden}.ll-policy-item>summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:700;color:inherit;position:relative}.ll-policy-item>summary::-webkit-details-marker{display:none}.ll-policy-item>summary:after{content:"＋";float:right;color:#d9b45b;font-size:18px}.ll-policy-item[open]>summary:after{content:"−"}.ll-policy-content{padding:0 16px 15px;line-height:1.65}
+
+/* Khối số liệu minh họa với hiệu ứng đếm tăng */
+.ll-stats{padding:24px 14px;background:linear-gradient(120deg,#3d0710,#851629 52%,#3d0710);border-bottom:3px solid #e9c15c;color:#fff;}
+.ll-stats-inner{max-width:1050px;margin:auto}.ll-stats-heading{text-align:center;margin-bottom:17px}.ll-stats-heading span{display:block;color:#ffe6a0;font-size:11px;font-weight:900;letter-spacing:.18em}.ll-stats-heading b{display:block;font-size:clamp(18px,3vw,25px);margin:5px 0;color:#fff0c4}.ll-stats-heading small{display:block;color:#f2dce0;font-size:10px;opacity:.85}
+.ll-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.ll-stat{text-align:center;padding:16px 8px;border:1px solid #f4d57c66;border-radius:15px;background:linear-gradient(145deg,#ffffff18,#ffffff08);box-shadow:inset 0 1px #ffffff22,0 8px 22px #17030a33}.ll-stat strong{display:block;color:#ffdf7b;font-size:clamp(27px,5vw,40px);line-height:1.15;font-weight:950;text-shadow:0 0 16px #ffcf5555;font-variant-numeric:tabular-nums}.ll-stat strong i{font-style:normal;font-size:.65em;margin-left:2px}.ll-stat>span{display:block;margin-top:7px;color:#fff;font-size:12px;font-weight:750}
+@media(max-width:600px){.ll-stats{padding:18px 12px}.ll-stats-grid{grid-template-columns:repeat(2,1fr);gap:9px}.ll-stat{padding:13px 6px}}
+@media(prefers-reduced-motion:reduce){.ll-stat strong{ text-shadow:none }}
+
 </style>
 <style>
 
@@ -205,17 +213,6 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 #llCustomerList .adminrow{margin-top:8px;padding:12px;border-radius:10px;background:#fff}
 #llOpsDashboard{background:#fffdf7;border:1px solid #ead7aa}
 </style>
-<style id="ll-legal-support-style">
-.ll-legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
-.ll-legal-panel{padding:17px;border:1px solid rgba(215,173,91,.35);border-radius:14px;background:rgba(10,16,29,.55)}
-.ll-legal-panel h3{margin:0 0 12px;color:#e9c77f;font-size:17px}
-.ll-legal-panel dl{margin:0}.ll-legal-panel dl>div{display:grid;grid-template-columns:minmax(135px,.8fr) 1.2fr;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09)}
-.ll-legal-panel dt{color:#c9cbd2;font-size:13px}.ll-legal-panel dd{margin:0;color:#fff;font-size:13px;font-weight:650}.ll-legal-panel em,.ll-policy-links em{color:#f0c979;font-style:normal;font-weight:600}
-.ll-legal-panel p{font-size:14px;line-height:1.6}.ll-legal-note{color:#bfc3cc;font-size:12px!important;line-height:1.55}
-.ll-support-action{display:block;margin:9px 0;padding:11px 13px;border-radius:10px;background:rgba(213,170,88,.12);border:1px solid rgba(213,170,88,.35);color:#f6d58f;font-weight:750;text-decoration:none}
-.ll-policy-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:13px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#d7d8dc}
-@media(max-width:700px){.ll-legal-grid{grid-template-columns:1fr}.ll-legal-panel dl>div{grid-template-columns:1fr;gap:3px}}
-</style>
 </head>
 <body>
 <div aria-label="Thông báo đơn đặt xe mới" id="llLiveTicker"><span class="ll-track" id="llTickerText">🚗 NHÀ XE LƯU LƯƠNG · Chưa có đơn đặt xe mới.</span></div>
@@ -253,6 +250,7 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 <canvas aria-hidden="true" id="tetFireworks"></canvas>
 <div aria-label="Lời chúc Tết 2027" class="tet-marquee"><span>🎆 CHÚC MỪNG NĂM MỚI 2027 ✦ XE GHÉP LƯU LƯƠNG ✦ AN KHANG THỊNH VƯỢNG ✦ VẠN DẶM BÌNH AN ✦ ĐỒNG HÀNH CÙNG BẠN TRÊN MỌI NẺO ĐƯỜNG 🧧</span></div>
 </section>
+
 <main>
 <div class="grid"><section class="card" id="datxe">
 <div class="section-title"><b>01</b><div><h2>Thông tin đặt xe</h2><div class="sub" style="margin:0">Điền thông tin để gửi yêu cầu chuyến đi.</div></div></div>
@@ -323,7 +321,7 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 <datalist id="provinces">
 <option value="Thái Bình"><option value="Hà Nội"><option value="Hải Phòng"><option value="Quảng Ninh">
 <option value="Bắc Ninh"><option value="Bắc Giang"><option value="Nam Định"><option value="Hà Nam"><option value="Hưng Yên">
-</option></option></option></option></option></option></option></option></option></datalist>
+</datalist>
 <div class="hint" id="legacyAddressStatus" style="margin:8px 0 14px">Đang tải danh mục địa chỉ hành chính tỉnh/thành miền Bắc theo địa giới cũ → quận/huyện → xã/phường… Cần kết nối Internet lần đầu.</div>
 <div class="modal" id="adminModal">
 <div class="modalbox">
@@ -1081,9 +1079,6 @@ document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.ta
     sendTelegram(lines.join("\n"));
   }, true);
 })();
-</script> // Phao chao mung khi vao trang; sau do chi kich hoat khi nguoi dung vuot.
- setTimeout(()=>{burst(w*.28,h*.28,1);burst(w*.72,h*.36,1);start()},450);
-})();
 </script>
 <style id="ll-premium-refresh">
 :root{--ll-wine:#4d0714;--ll-wine2:#7e1425;--ll-gold:#d6ad55;--ll-gold-light:#f7e5ad;--ll-cream:#fffaf0;--ll-ink:#2b1b1b;--ll-shadow:0 18px 48px rgba(65,8,20,.13)}
@@ -1263,8 +1258,14 @@ footer{padding:30px 16px;line-height:1.8}
  // Ghi nhận click liên kết thực tế (điện thoại, Zalo, Facebook và các liên kết ngoài).
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{const arr=JSON.parse(localStorage.getItem(CLICK_KEY)||'[]');arr.push({at:new Date().toISOString(),href:a.href});localStorage.setItem(CLICK_KEY,JSON.stringify(arr.slice(-5000)));}catch(err){}},true);
  function animateCount(el,target){if(!el)return;target=Math.max(0,Number(target)||0);const from=Number(el.dataset.value||0);if(from===target){el.textContent=target.toLocaleString('vi-VN');return}el.dataset.value=String(target);const start=performance.now(),duration=850;function frame(now){const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3),value=Math.round(from+(target-from)*ease);el.textContent=value.toLocaleString('vi-VN');if(t<1)requestAnimationFrame(frame);else{el.classList.remove('ll-count-pop');void el.offsetWidth;el.classList.add('ll-count-pop');}}requestAnimationFrame(frame);}
- function stats(){const orders=readOrders(),range=$('llStatsRange')?.value||'all',now=new Date();const start=new Date(now);if(range==='today')start.setHours(0,0,0,0);if(range==='7d')start.setDate(start.getDate()-7);if(range==='30d')start.setDate(start.getDate()-30);const inRange=o=>{const d=new Date(o.created||0);return range==='all'||(d>=start&&d<=now)};const filtered=orders.filter(inRange);let clicks=[];try{clicks=JSON.parse(localStorage.getItem(CLICK_KEY)||'[]')}catch(e){}const clickCount=clicks.filter(x=>range==='all'||(new Date(x.at)>=start&&new Date(x.at)<=now)).length;const completed=filtered.filter(o=>/hoàn thành|đã hoàn thành|thành công/i.test(o.status||'')).length;animateCount($('llStatOrders'),filtered.length);animateCount($('llStatClicks'),clickCount);animateCount($('llStatDone'),completed);}
- const range=$('llStatsRange');if(range)range.addEventListener('change',stats);stats();setInterval(stats,5000);
+ function stats(){
+  // Số liệu mô phỏng theo đúng ba mục người dùng yêu cầu.
+  animateCount($('llStatOrders'),1286);
+  animateCount($('llStatClicks'),3847);
+  animateCount($('llStatDone'),1042);
+ }
+ // Chạy sau khi trình duyệt dựng xong phần HTML thống kê nằm phía dưới.
+ setTimeout(stats,0);
  // Đánh giá mẫu được gắn nhãn minh họa, không giả làm nhận xét thật.
  const REVIEW_KEY='ll_customer_reviews_v1', REVIEW_HIDE_KEY='ll_hidden_reviews_v1';
  const DEMO_REVIEWS=[
@@ -1285,13 +1286,13 @@ footer{padding:30px 16px;line-height:1.8}
 <section aria-label="Thống kê hoạt động Nhà Xe Lưu Lương" id="llPublicStats">
 <div class="ll-public-stats-wrap">
 <div class="ll-public-stats-heading">📊 HOẠT ĐỘNG NHÀ XE LƯU LƯƠNG</div>
-<div class="ll-stat-tools"><label for="llStatsRange">Thời gian:</label><select id="llStatsRange"><option value="today">Hôm nay</option><option value="7d">7 ngày</option><option value="30d">30 ngày</option><option selected="" value="all">Tổng cộng</option></select></div>
+
 <div class="ll-stats">
 <div class="ll-stat ll-stat-orders"><div aria-hidden="true" class="ll-stat-icon">🚘</div><div class="ll-stat-copy"><span>YÊU CẦU ĐẶT XE</span><b data-value="0" id="llStatOrders">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
 <div class="ll-stat ll-stat-clicks"><div aria-hidden="true" class="ll-stat-icon">🔗</div><div class="ll-stat-copy"><span>LƯỢT NHẤN LIÊN KẾT</span><b data-value="0" id="llStatClicks">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
 <div class="ll-stat ll-stat-done"><div aria-hidden="true" class="ll-stat-icon">🏆</div><div class="ll-stat-copy"><span>CHUYẾN HOÀN THÀNH</span><b data-value="0" id="llStatDone">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
 </div>
-<small>Số liệu trên thiết bị hiện tại; cần kết nối máy chủ để đồng bộ giữa nhiều thiết bị.</small>
+<small>Số liệu minh họa để tạo hiệu ứng nhảy số, không phải thống kê vận hành thực tế.</small>
 </div>
 </section><section aria-label="Đánh giá chuyến đi" id="llReviews">
 <div class="ll-reviews-wrap">
@@ -1312,22 +1313,28 @@ footer{padding:30px 16px;line-height:1.8}
 </form>
 <div aria-live="polite" class="ll-review-list" id="llReviewList"><p>Chưa có đánh giá. Mời quý khách chia sẻ trải nghiệm đầu tiên!</p></div>
 </div>
-</section><div aria-label="Thông báo đánh giá" id="llReviewTicker"><span id="llReviewTickerText">⭐ NHÀ XE LƯU LƯƠNG · Mời quý khách đánh giá chuyến đi sau khi sử dụng dịch vụ!</span></div><section class="card ll-legal-support" id="phaply" style="margin-top:18px">
-<div class="section-title"><b>06</b><div><h2>Hồ sơ pháp lý</h2><div class="sub" style="margin:0">Thông tin pháp lý và giấy tờ của Nhà Xe Lưu Lương.</div></div></div>
-<div class="ll-legal-grid">
-<div class="ll-legal-panel">
-<h3>📄 Hồ sơ pháp lý</h3>
-<dl>
-<div><dt>Tên đơn vị kinh doanh</dt><dd>Nhà Xe Lưu Lương – Dịch Vụ Xe 5.0</dd></div>
-<div><dt>Chủ thể kinh doanh / người đại diện</dt><dd><em>Chưa cập nhật – cần xác nhận thông tin</em></dd></div>
-<div><dt>Mã số thuế</dt><dd><em>Chưa cập nhật</em></dd></div>
-<div><dt>Địa chỉ đăng ký kinh doanh</dt><dd><em>Chưa cập nhật</em></dd></div>
-<div><dt>Giấy phép / hồ sơ kinh doanh vận tải</dt><dd><em>Chưa tải lên</em></dd></div>
-</dl>
-<p class="ll-legal-note">Các mục chưa cập nhật sẽ chỉ hiển thị trạng thái chờ bổ sung, không được hiểu là nhà xe đã công bố hoặc xác minh giấy tờ.</p>
+</section><div aria-label="Thông báo đánh giá" id="llReviewTicker"><span id="llReviewTickerText">⭐ NHÀ XE LƯU LƯƠNG · Mời quý khách đánh giá chuyến đi sau khi sử dụng dịch vụ!</span></div><section class="card ll-privacy-compact" id="llPrivacy" aria-label="Chính sách bảo mật">
+<style>
+.ll-privacy-compact{padding:12px 15px!important;margin:12px auto!important;max-width:1050px}
+.ll-privacy-compact .section-title{margin:0!important;gap:8px}
+.ll-privacy-compact .section-title b{width:27px;height:27px;font-size:12px}
+.ll-privacy-compact .section-title h2{font-size:16px;margin:0}
+.ll-privacy-compact .sub{font-size:11px;margin:2px 0 0!important}
+.ll-privacy-compact details{margin-top:8px;border-top:1px solid #ead9b5;padding-top:7px}
+.ll-privacy-compact summary{font-size:12px;font-weight:750;cursor:pointer;color:#79531b}
+.ll-privacy-compact .ll-policy-content{font-size:11px;line-height:1.5;padding:7px 0 2px;color:#554638}
+</style>
+<div class="section-title"><b>06</b><div><h2>Chính sách bảo mật</h2><div class="sub">Tóm tắt cách Nhà Xe Lưu Lương sử dụng thông tin đặt xe.</div></div></div>
+<details class="ll-policy-item">
+<summary>Xem nội dung chính sách</summary>
+<div class="ll-policy-content">
+<p>Website sử dụng thông tin khách cung cấp (họ tên, số điện thoại, điểm đón/trả, thời gian và yêu cầu chuyến đi) để tiếp nhận, xác nhận và điều phối dịch vụ.</p>
+<p>Thông tin cần thiết chỉ được chia sẻ với tài xế hoặc nhân sự trực tiếp phục vụ chuyến đi. Website có thể lưu một số dữ liệu trên bộ nhớ trình duyệt; xóa dữ liệu trình duyệt có thể làm mất dữ liệu lưu cục bộ.</p>
+<p>Khách hàng có thể liên hệ Nhà Xe Lưu Lương qua hotline <b>0399 679 926</b> để yêu cầu kiểm tra, chỉnh sửa hoặc xóa thông tin trong phạm vi áp dụng.</p>
+<p><b>Lưu ý:</b> Không nhập mật khẩu, mã OTP hoặc thông tin thanh toán nhạy cảm vào biểu mẫu công khai.</p>
 </div>
-</div>
-</section><section class="card ll-legal-support" id="llPrivacy" style="margin-top:18px"><div class="section-title"><b>07</b><div><h2>Chính sách bảo mật</h2><div class="sub" style="margin:0">Chọn từng nội dung để xem chi tiết chính sách bảo mật.</div></div></div><details class="ll-policy-item"><summary>1. Phạm vi áp dụng:</summary><div class="ll-policy-content">Chính sách này áp dụng cho thông tin khách hàng cung cấp khi gửi yêu cầu đặt xe, tra cứu chuyến, đánh giá dịch vụ hoặc liên hệ với Nhà Xe Lưu Lương.</div></details><details class="ll-policy-item"><summary>2. Thông tin có thể được thu thập:</summary><div class="ll-policy-content">Họ tên, số điện thoại, địa điểm đón/trả, thời gian đi, nội dung yêu cầu và thông tin chuyến xe. Vị trí GPS chỉ được truy cập khi người dùng chủ động cho phép trên thiết bị.</div></details><details class="ll-policy-item"><summary>3. Mục đích sử dụng:</summary><div class="ll-policy-content">Tiếp nhận và xác nhận đặt xe; liên hệ để điều phối chuyến; hỗ trợ thay đổi/hủy chuyến; xử lý phản ánh; quản lý lịch sử chuyến và cải thiện chất lượng dịch vụ.</div></details><details class="ll-policy-item"><summary>4. Chia sẻ thông tin:</summary><div class="ll-policy-content">Thông tin cần thiết có thể được chia sẻ với tài xế hoặc nhân sự điều phối trực tiếp phục vụ chuyến đi. Nhà xe không chủ động bán hoặc trao đổi dữ liệu cá nhân của khách hàng cho bên khác vì mục đích quảng cáo.</div></details><details class="ll-policy-item"><summary>5. Lưu trữ và bảo vệ:</summary><div class="ll-policy-content">Dữ liệu có thể được lưu trên trình duyệt của thiết bị đang sử dụng. Khi hệ thống máy chủ/Firebase được cấu hình, dữ liệu có thể được đồng bộ để phục vụ vận hành. Không gửi mật khẩu, mã OTP hoặc thông tin thanh toán nhạy cảm qua biểu mẫu đánh giá hay nội dung công khai.</div></details><details class="ll-policy-item"><summary>6. Quyền của khách hàng:</summary><div class="ll-policy-content">Khách hàng có thể yêu cầu kiểm tra, chỉnh sửa hoặc đề nghị xóa thông tin cá nhân trong phạm vi pháp luật cho phép bằng cách liên hệ Nhà Xe Lưu Lương qua số điện thoại công bố trên website.</div></details><details class="ll-policy-item"><summary>7. Cookie và bộ nhớ trình duyệt:</summary><div class="ll-policy-content">Website có thể sử dụng bộ nhớ cục bộ (localStorage) để ghi nhớ đơn đặt xe, lịch sử tra cứu, đánh giá và thống kê trên thiết bị. Xóa dữ liệu trình duyệt có thể làm mất dữ liệu đang lưu cục bộ.</div></details><details class="ll-policy-item"><summary>8. Thay đổi chính sách:</summary><div class="ll-policy-content">Nội dung có thể được cập nhật khi quy trình vận hành hoặc yêu cầu pháp luật thay đổi. Phiên bản đang hiển thị trên website là phiên bản được áp dụng tại thời điểm khách hàng truy cập.</div></details><details class="ll-policy-item"><summary>Lưu ý và phạm vi áp dụng</summary><div class="ll-policy-content">Lưu ý: Đây là nội dung chính sách dự thảo theo cách thức hoạt động hiện tại của website; chủ thể kinh doanh cần rà soát và hoàn thiện thông tin pháp lý, thời hạn lưu trữ và quy trình xử lý dữ liệu trước khi công bố chính thức.</div></details></section><footer><b>NHÀ XE LƯU LƯƠNG</b><br/>DỊCH VỤ XE 5.0<br/>Hotline &amp; Zalo: 0399 679 926</footer><div class="admin-access"><button id="adminOpen" type="button">Khu vực quản trị</button></div><div id="adminPanel" style="display:none">
+</details>
+</section><footer><b>NHÀ XE LƯU LƯƠNG</b><br/>DỊCH VỤ XE 5.0<br/>Hotline &amp; Zalo: 0399 679 926</footer><div class="admin-access"><button id="adminOpen" type="button">Khu vực quản trị</button></div><div id="adminPanel" style="display:none">
 <div class="notice">Lịch sử đơn trên thiết bị này. Đơn đặt từ thiết bị khác sẽ không tự đồng bộ khi chưa có máy chủ.</div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
 <b id="bookingCount">Đang tải đơn…</b><button class="btn btn-light" id="adminLogout">Đăng xuất</button>
@@ -1482,5 +1489,6 @@ footer{padding:30px 16px;line-height:1.8}
   }, true);
 })();
 </script>
-</div></body>
+</div>
+</body>
 </html>
