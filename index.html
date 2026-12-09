@@ -472,12 +472,22 @@ function llSetCustomerAuth(user){
 }
 function llAuthError(err){const msg=(err&&err.code==='auth/operation-not-allowed')?'Phương thức đăng nhập chưa được bật trong Firebase Authentication.':(err&&err.code==='auth/unauthorized-domain')?'Tên miền website chưa được thêm vào Authorized domains trong Firebase.':(err&&err.message)||'Không thể xác thực. Vui lòng thử lại.';showStatus($('llAuthStatus'),msg,'err');}
 function llRequireCustomerAuth(){if(llCustomerUser)return true;showStatus($('formStatus'),'Vui lòng đăng nhập hoặc đăng ký trước khi đặt xe.','wait');$('llAuthGate')?.scrollIntoView({behavior:'smooth',block:'center'});return false;}
-function llInitCustomerAuth(){
+async function llInitCustomerAuth(){
+ // Mỗi lần mở/tải lại trang đều yêu cầu đăng nhập lại; không để Firebase tự khôi phục phiên cũ rồi bỏ qua màn hình đăng nhập.
  if(!firebaseConfigured||!fbAuth){llSetCustomerAuth(null);showStatus($('llAuthStatus'),'Firebase chưa sẵn sàng. Cần cấu hình Firebase Authentication để bật đăng nhập/đăng ký.','err');return;}
- $('llShowLogin')?.addEventListener('click',e=>{e.preventDefault();$('llLoginPane').hidden=false;$('llRegisterPane').hidden=true;$('llShowLogin').classList.add('active');$('llShowRegister').classList.remove('active');window.scrollTo({top:0,left:0,behavior:'auto'});});
- $('llShowRegister')?.addEventListener('click',e=>{e.preventDefault();$('llLoginPane').hidden=true;$('llRegisterPane').hidden=false;$('llShowRegister').classList.add('active');$('llShowLogin').classList.remove('active');window.scrollTo({top:0,left:0,behavior:'auto'});});
+ try {
+  await fbAuth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+  await fbAuth.signOut();
+ } catch(err) {
+  console.error('Không thể đặt phiên đăng nhập tạm thời:',err);
+  llSetCustomerAuth(null);
+  showStatus($('llAuthStatus'),'Không thể khởi tạo đăng nhập. Vui lòng tải lại trang hoặc kiểm tra cấu hình Firebase.','err');
+  return;
+ }
+ $('llShowLogin')?.addEventListener('click',e=>{e.preventDefault();$('llLoginPane').hidden=false;$('llRegisterPane').hidden=true;$('llShowLogin').classList.add('active');$('llShowRegister').classList.remove('active');$('llAuthGate')?.scrollTo({top:0,left:0,behavior:'auto'});});
+ $('llShowRegister')?.addEventListener('click',e=>{e.preventDefault();$('llLoginPane').hidden=true;$('llRegisterPane').hidden=false;$('llShowRegister').classList.add('active');$('llShowLogin').classList.remove('active');$('llAuthGate')?.scrollTo({top:0,left:0,behavior:'auto'});});
  $('llLoginBtn')?.addEventListener('click',async()=>{try{await fbAuth.signInWithEmailAndPassword($('llLoginEmail').value.trim(),$('llLoginPass').value);}catch(e){llAuthError(e);}});
- $('llForgotPasswordBtn')?.addEventListener('click',async()=>{const email=$('llLoginEmail').value.trim();if(!email){showStatus($('llAuthStatus'),'Vui lòng nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu.','wait');$('llLoginEmail').focus();return;}try{await fbAuth.sendPasswordResetEmail(email);showStatus($('llAuthStatus'),'Đã gửi email đặt lại mật khẩu. Vui lòng kiểm tra hộp thư đến và thư mục Spam.','ok');}catch(e){llAuthError(e);}});
+ $('llForgotPasswordBtn')?.addEventListener('click',async()=>{const email=$('llLoginEmail').value.trim();if(!email){showStatus($('llAuthStatus'),'Vui lòng nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu.','wait');$('llLoginEmail').focus();return;}try{await fbAuth.sendPasswordResetEmail(email);showStatus($('llAuthStatus'),'Đã gửi email đặt lại mật khẩu. Vui lòng kiểm tra hộp thư và mục Spam.','ok');}catch(e){llAuthError(e);}});
  $('llRegisterBtn')?.addEventListener('click',async()=>{const name=$('llRegisterName').value.trim(),email=$('llRegisterEmail').value.trim(),pass=$('llRegisterPass').value;if(!name){showStatus($('llAuthStatus'),'Vui lòng nhập họ tên.','err');return;}if(pass.length<6){showStatus($('llAuthStatus'),'Mật khẩu cần ít nhất 6 ký tự.','err');return;}try{const c=await fbAuth.createUserWithEmailAndPassword(email,pass);await c.user.updateProfile({displayName:name});llSetCustomerAuth(c.user);showStatus($('llAuthStatus'),'Tạo tài khoản thành công.','ok');}catch(e){llAuthError(e);}});
  const google=async()=>{try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await fbAuth.signInWithPopup(provider);}catch(e){llAuthError(e);}};
  $('llGoogleBtn')?.addEventListener('click',google);$('llGoogleRegisterBtn')?.addEventListener('click',google);
