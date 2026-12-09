@@ -255,6 +255,8 @@ body.ll-customer-authenticated #llCustomerSession{display:block}
 @media(max-width:600px){#llAuthGate{margin:18px auto;padding:18px 15px;border-radius:19px}#llAuthGate:before{font-size:27px;right:12px}#llAuthGate .ll-auth-actions{flex-direction:column}}
 </style>
 <style id="ll-full-site-auth-lock">
+/* Khóa vị trí cuộn để trình duyệt không neo màn hình vào khu vực đặt xe sau khi mở khóa. */
+html { scroll-behavior:auto !important; }
 /* Chỉ hiển thị khu vực đăng nhập khi chưa xác thực; mở toàn bộ website sau đăng nhập. */
 body:not(.ll-customer-authenticated) > :not(#llAuthGate) { display:none !important; }
 body:not(.ll-customer-authenticated) > #llAuthGate {
@@ -442,12 +444,17 @@ const norm=s=>(s||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-
 // Customer authentication gate: Firebase Authentication is required for booking and reviews.
 let llCustomerUser=null;
 function llSetCustomerAuth(user){
- llCustomerUser=user||null; document.body.classList.toggle('ll-customer-authenticated',!!user);
+ llCustomerUser=user||null;
+ const authenticated=!!user;
+ document.body.classList.toggle('ll-customer-authenticated',authenticated);
  const gate=$('llAuthGate'),forms=$('llAuthForms'),session=$('llCustomerSession'),email=$('llCustomerEmail');
- if(gate){gate.style.display=user?'none':'block';}
- if(forms)forms.style.display=user?'none':'block';
- if(session)session.style.display=user?'block':'none';
- if(email)email.textContent=user?(user.displayName||user.email||'Tài khoản Google'):'';
+ if(gate){gate.style.display=authenticated?'none':'block';}
+ if(forms)forms.style.display=authenticated?'none':'block';
+ if(session)session.style.display=authenticated?'block':'none';
+ if(email)email.textContent=authenticated?(user.displayName||user.email||'Tài khoản Google'):'';
+ // Tránh trình duyệt giữ vị trí cuộn của khung đăng nhập rồi nhảy thẳng tới form đặt xe.
+ requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'auto'}));
+ setTimeout(()=>window.scrollTo({top:0,left:0,behavior:'auto'}),80);
 }
 function llAuthError(err){const msg=(err&&err.code==='auth/operation-not-allowed')?'Phương thức đăng nhập chưa được bật trong Firebase Authentication.':(err&&err.code==='auth/unauthorized-domain')?'Tên miền website chưa được thêm vào Authorized domains trong Firebase.':(err&&err.message)||'Không thể xác thực. Vui lòng thử lại.';showStatus($('llAuthStatus'),msg,'err');}
 function llRequireCustomerAuth(){if(llCustomerUser)return true;showStatus($('formStatus'),'Vui lòng đăng nhập hoặc đăng ký trước khi đặt xe.','wait');$('llAuthGate')?.scrollIntoView({behavior:'smooth',block:'center'});return false;}
