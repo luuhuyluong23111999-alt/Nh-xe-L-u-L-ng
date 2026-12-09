@@ -220,6 +220,52 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 #adminModal .modalbox{position:relative;z-index:10001;pointer-events:auto}
 #adminPanel{position:relative;z-index:2;scroll-margin-top:24px}
 </style>
+<style id="ll-customer-auth-style">
+/* Customer account gate: login/register required before booking and reviews */
+#llAuthGate{width:min(900px,calc(100% - 28px));margin:24px auto;padding:22px;border:1px solid #d6ad55;border-radius:18px;background:linear-gradient(135deg,#fffdf6,#fff3d8);box-shadow:0 10px 28px #4c071122;color:#38231b}
+#llAuthGate h2{margin:0 0 7px;color:#7d1422}#llAuthGate .ll-auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#llAuthGate input{width:100%;padding:11px;border:1px solid #d7c49a;border-radius:10px;margin:5px 0 10px}
+#llAuthGate .ll-auth-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+#llAuthGate .ll-auth-actions button{flex:1;min-width:150px}
+#llAuthGate .ll-auth-tabs{display:flex;gap:8px;margin:12px 0}
+#llAuthGate .ll-auth-tabs button{border:1px solid #cba85a;background:#fff8e7;color:#704714;border-radius:9px;padding:9px 14px;font-weight:800;cursor:pointer}
+#llAuthGate .ll-auth-tabs button.active{background:#7d1422;color:#ffe9a6}
+#llAuthGate .ll-auth-note{font-size:12px;line-height:1.5;color:#705d43}
+body:not(.ll-customer-authenticated) #bookingForm,body:not(.ll-customer-authenticated) #llReviewForm{display:none!important}
+#llCustomerSession{display:none;margin-top:10px;padding:10px;border-radius:10px;background:#eaf7ee;color:#17613e;font-weight:700}
+body.ll-customer-authenticated #llCustomerSession{display:block}
+@media(max-width:600px){#llAuthGate .ll-auth-grid{grid-template-columns:1fr}#llAuthGate{padding:16px}}
+</style>
+<style id="ll-tet-auth-premium">
+#llAuthGate{position:relative;overflow:hidden;width:min(620px,calc(100% - 28px));margin:clamp(22px,5vh,54px) auto;padding:clamp(20px,4vw,34px);border:2px solid #e4bd58;border-radius:24px;background:radial-gradient(circle at 100% 0,#ffe5a455,transparent 34%),linear-gradient(145deg,#fffdf6 0%,#fff1d5 52%,#fffaf0 100%);box-shadow:0 18px 48px #5b071c24,inset 0 0 0 5px #fff8e7}
+#llAuthGate:before{content:"🏮";position:absolute;right:18px;top:12px;font-size:34px;opacity:.72;filter:drop-shadow(0 3px 4px #8b142455);pointer-events:none}
+#llAuthGate:after{content:"🌸  ✨  🧧  ✨  🌼";display:block;text-align:center;margin-top:18px;color:#a51e2c;letter-spacing:.18em;font-size:17px}
+#llAuthGate h2{text-align:center;color:#851526;font-size:clamp(21px,4vw,28px);padding-right:28px;text-shadow:0 1px #f5df9b}
+#llAuthGate>.ll-auth-note{text-align:center;margin:8px auto 18px;max-width:470px;color:#76552e}
+#llAuthGate .ll-auth-tabs{justify-content:center;padding:5px;background:#8a1423;border:1px solid #d6ad55;border-radius:14px}
+#llAuthGate .ll-auth-tabs button{flex:1;min-height:42px;border-color:transparent;background:transparent;color:#ffedbd}
+#llAuthGate .ll-auth-tabs button.active{background:linear-gradient(135deg,#ffe8a0,#d9a83e);color:#6b101d;box-shadow:0 3px 10px #32040b33}
+#llAuthGate input{min-height:45px;background:#fffefa;border-color:#dfc98e}
+#llAuthGate .ll-auth-actions .btn{min-height:46px;box-shadow:0 5px 13px #5b071c18}
+#llAuthGate .ll-auth-actions .btn-dark{background:linear-gradient(110deg,#650b1a,#a51d2d);color:#ffe9a6}
+#llAuthGate .ll-auth-actions .btn-light{background:#fff8e8;border:1px solid #d9b95f;color:#761523}
+#llAuthGate .ll-auth-links{text-align:right;margin:-3px 0 10px}
+#llForgotPasswordBtn{border:0;background:transparent;color:#8d1727;text-decoration:underline;font:700 12px system-ui;cursor:pointer;padding:5px}
+#llAuthStatus{line-height:1.5}
+@media(max-width:600px){#llAuthGate{margin:18px auto;padding:18px 15px;border-radius:19px}#llAuthGate:before{font-size:27px;right:12px}#llAuthGate .ll-auth-actions{flex-direction:column}}
+</style>
+<style id="ll-full-site-auth-lock">
+/* Chỉ hiển thị khu vực đăng nhập khi chưa xác thực; mở toàn bộ website sau đăng nhập. */
+body:not(.ll-customer-authenticated) > :not(#llAuthGate) { display:none !important; }
+body:not(.ll-customer-authenticated) > #llAuthGate {
+  display:block !important;
+  position:relative;
+  z-index:999999;
+  width:min(900px,calc(100% - 28px));
+  margin:clamp(28px,8vh,90px) auto 24px;
+}
+body.ll-customer-authenticated > #llAuthGate { display:none !important; }
+</style>
 </head>
 <body>
 <div aria-label="Thông báo đơn đặt xe mới" id="llLiveTicker"><span class="ll-track" id="llTickerText">🚗 NHÀ XE LƯU LƯƠNG · Chưa có đơn đặt xe mới.</span></div>
@@ -269,6 +315,19 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 </div>
 <small>Mốc hiển thị minh họa; lượt đặt xe, nhấn liên kết và chuyến hoàn thành mới sẽ được cộng thêm khi website ghi nhận.</small>
 </div>
+</section>
+
+
+<section id="llAuthGate" aria-label="Đăng nhập hoặc đăng ký khách hàng">
+ <h2>🔐 ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN</h2>
+ <p class="ll-auth-note">Quý khách vui lòng đăng nhập hoặc tạo tài khoản để mở khóa và sử dụng đầy đủ chức năng của website. Có thể dùng email/mật khẩu hoặc tài khoản Google.</p>
+ <div id="llAuthForms">
+  <div class="ll-auth-tabs"><button type="button" class="active" id="llShowLogin">Đăng nhập</button><button type="button" id="llShowRegister">Đăng ký</button></div>
+  <div id="llLoginPane"><label for="llLoginEmail">Email</label><input id="llLoginEmail" type="email" autocomplete="username" placeholder="Địa chỉ email"/><label for="llLoginPass">Mật khẩu</label><input id="llLoginPass" type="password" autocomplete="current-password" placeholder="Mật khẩu"/><div class="ll-auth-links"><button type="button" id="llForgotPasswordBtn">Quên mật khẩu?</button></div><div class="ll-auth-actions"><button type="button" class="btn btn-dark" id="llLoginBtn">ĐĂNG NHẬP</button><button type="button" class="btn btn-light" id="llGoogleBtn">ĐĂNG NHẬP GOOGLE</button></div></div>
+  <div id="llRegisterPane" hidden><div class="ll-auth-grid"><div><label for="llRegisterName">Họ tên</label><input id="llRegisterName" maxlength="60" autocomplete="name" placeholder="Họ và tên"/></div><div><label for="llRegisterEmail">Email</label><input id="llRegisterEmail" type="email" autocomplete="email" placeholder="Địa chỉ email"/></div></div><label for="llRegisterPass">Tạo mật khẩu (ít nhất 6 ký tự)</label><input id="llRegisterPass" type="password" autocomplete="new-password" minlength="6" placeholder="Tạo mật khẩu"/><div class="ll-auth-actions"><button type="button" class="btn btn-dark" id="llRegisterBtn">TẠO TÀI KHOẢN</button><button type="button" class="btn btn-light" id="llGoogleRegisterBtn">ĐĂNG KÝ BẰNG GOOGLE</button></div></div>
+  <div class="status" id="llAuthStatus" aria-live="polite"></div>
+ </div>
+ <div id="llCustomerSession">Đã đăng nhập: <span id="llCustomerEmail"></span> <button type="button" class="btn btn-light" id="llCustomerLogout" style="padding:6px 10px;margin-left:8px">Đăng xuất</button></div>
 </section>
 
 <main>
@@ -380,6 +439,32 @@ try {
 } catch(err) { console.error('Firebase init:',err); }
 const $=id=>document.getElementById(id);
 const norm=s=>(s||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+// Customer authentication gate: Firebase Authentication is required for booking and reviews.
+let llCustomerUser=null;
+function llSetCustomerAuth(user){
+ llCustomerUser=user||null; document.body.classList.toggle('ll-customer-authenticated',!!user);
+ const gate=$('llAuthGate'),forms=$('llAuthForms'),session=$('llCustomerSession'),email=$('llCustomerEmail');
+ if(gate){gate.style.display=user?'none':'block';}
+ if(forms)forms.style.display=user?'none':'block';
+ if(session)session.style.display=user?'block':'none';
+ if(email)email.textContent=user?(user.displayName||user.email||'Tài khoản Google'):'';
+}
+function llAuthError(err){const msg=(err&&err.code==='auth/operation-not-allowed')?'Phương thức đăng nhập chưa được bật trong Firebase Authentication.':(err&&err.code==='auth/unauthorized-domain')?'Tên miền website chưa được thêm vào Authorized domains trong Firebase.':(err&&err.message)||'Không thể xác thực. Vui lòng thử lại.';showStatus($('llAuthStatus'),msg,'err');}
+function llRequireCustomerAuth(){if(llCustomerUser)return true;showStatus($('formStatus'),'Vui lòng đăng nhập hoặc đăng ký trước khi đặt xe.','wait');$('llAuthGate')?.scrollIntoView({behavior:'smooth',block:'center'});return false;}
+function llInitCustomerAuth(){
+ if(!firebaseConfigured||!fbAuth){llSetCustomerAuth(null);showStatus($('llAuthStatus'),'Firebase chưa sẵn sàng. Cần cấu hình Firebase Authentication để bật đăng nhập/đăng ký.','err');return;}
+ $('llShowLogin')?.addEventListener('click',()=>{$('llLoginPane').hidden=false;$('llRegisterPane').hidden=true;$('llShowLogin').classList.add('active');$('llShowRegister').classList.remove('active');});
+ $('llShowRegister')?.addEventListener('click',()=>{$('llLoginPane').hidden=true;$('llRegisterPane').hidden=false;$('llShowRegister').classList.add('active');$('llShowLogin').classList.remove('active');});
+ $('llLoginBtn')?.addEventListener('click',async()=>{try{await fbAuth.signInWithEmailAndPassword($('llLoginEmail').value.trim(),$('llLoginPass').value);}catch(e){llAuthError(e);}});
+ $('llForgotPasswordBtn')?.addEventListener('click',async()=>{const email=$('llLoginEmail').value.trim();if(!email){showStatus($('llAuthStatus'),'Vui lòng nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu.','wait');$('llLoginEmail').focus();return;}try{await fbAuth.sendPasswordResetEmail(email);showStatus($('llAuthStatus'),'Đã gửi email đặt lại mật khẩu. Vui lòng kiểm tra hộp thư đến và thư mục Spam.','ok');}catch(e){llAuthError(e);}});
+ $('llRegisterBtn')?.addEventListener('click',async()=>{const name=$('llRegisterName').value.trim(),email=$('llRegisterEmail').value.trim(),pass=$('llRegisterPass').value;if(!name){showStatus($('llAuthStatus'),'Vui lòng nhập họ tên.','err');return;}if(pass.length<6){showStatus($('llAuthStatus'),'Mật khẩu cần ít nhất 6 ký tự.','err');return;}try{const c=await fbAuth.createUserWithEmailAndPassword(email,pass);await c.user.updateProfile({displayName:name});llSetCustomerAuth(c.user);showStatus($('llAuthStatus'),'Tạo tài khoản thành công.','ok');}catch(e){llAuthError(e);}});
+ const google=async()=>{try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await fbAuth.signInWithPopup(provider);}catch(e){llAuthError(e);}};
+ $('llGoogleBtn')?.addEventListener('click',google);$('llGoogleRegisterBtn')?.addEventListener('click',google);
+ $('llCustomerLogout')?.addEventListener('click',async()=>{try{await fbAuth.signOut();}catch(e){llAuthError(e);}});
+ fbAuth.onAuthStateChanged(user=>llSetCustomerAuth(user));
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',llInitCustomerAuth,{once:true});else llInitCustomerAuth();
+
 // Danh mục địa giới hành chính cũ 63 tỉnh/thành (trước 01/07/2025).
 // Dùng API phân trang có cấu trúc {success,data,metadata}; không dùng API cũ
 // provinces.open-api.vn vốn đã chuyển sang danh mục 34 tỉnh/thành mới.
@@ -691,6 +776,7 @@ bookingPhoneInput.addEventListener('blur',()=>validateBookingPhone(false));
 let llBookingSubmitting=false,llBookingLockToken='';
 $('bookingForm').addEventListener('submit',async e=>{
  e.preventDefault();
+ if(!llRequireCustomerAuth())return;
  if(llBookingSubmitting)return;
  llBookingSubmitting=true;
  const llSubmitButton=$('bookingForm').querySelector('button[type="submit"]');
@@ -1315,7 +1401,7 @@ footer{padding:30px 16px;line-height:1.8}
  function renderReviews(){const list=$('llReviewList');if(!list)return;const ticker=$('llReviewTickerText');const hidden=hiddenReviews();const rows=loadReviews().filter(r=>!hidden.includes(r.id)).slice().reverse().slice(0,12);list.innerHTML='';if(!rows.length){list.innerHTML='<p>Chưa có đánh giá được công khai. Mời quý khách chia sẻ trải nghiệm!</p>';if(ticker)ticker.textContent='⭐ NHÀ XE LƯU LƯƠNG · Mời quý khách đánh giá chuyến đi sau khi sử dụng dịch vụ!';return;}rows.forEach((r,i)=>{const item=document.createElement('article');item.className='ll-review-item';const head=document.createElement('div');const name=document.createElement('b');name.textContent=aliasFor(r,i);const stars=document.createElement('span');stars.className='ll-review-stars';stars.textContent='★'.repeat(Math.max(1,Math.min(5,Number(r.stars)||5)));head.append(name,stars);const body=document.createElement('p');body.textContent=r.text;const date=document.createElement('small');date.textContent=r.at?new Date(r.at).toLocaleDateString('vi-VN'):'';item.append(head,body,date);list.append(item);});if(ticker)ticker.textContent=rows.slice(0,5).map((r,i)=>'⭐ '+aliasFor(r,i)+' · '+r.stars+'/5 sao: '+r.text).join('　 ✦　 ');}
  function renderAdminReviews(){const box=$('llAdminReviewList');if(!box||!adminUser)return;const hidden=hiddenReviews();box.innerHTML='';loadReviews().slice().reverse().forEach((r,i)=>{const row=document.createElement('div');row.className='adminrow';const title=document.createElement('b');title.textContent=aliasFor(r,i)+' · '+r.stars+'/5';const body=document.createElement('p');body.textContent=r.text;const btn=document.createElement('button');btn.className='btn btn-light';const isHidden=hidden.includes(r.id);btn.textContent=isHidden?'Hiện đánh giá':'Ẩn đánh giá';btn.onclick=()=>{const next=hiddenReviews().filter(x=>x!==r.id);if(!isHidden)next.push(r.id);localStorage.setItem(REVIEW_HIDE_KEY,JSON.stringify(next));renderAdminReviews();renderReviews();};row.append(title,body,btn);box.append(row);});if(!box.children.length)box.textContent='Chưa có đánh giá.';}
  window.llRenderAdminReviews=renderAdminReviews;
- function initReviews(){renderReviews();const reviewForm=$('llReviewForm');if(reviewForm&&!reviewForm.dataset.bound){reviewForm.dataset.bound='1';reviewForm.addEventListener('submit',e=>{e.preventDefault();const text=$('llReviewText').value.trim();if(!text){$('llReviewText').focus();return;}const rows=loadReviews();const alias=ALIASES[Math.floor(Math.random()*ALIASES.length)];rows.push({id:'review-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),alias:alias,stars:Number(document.querySelector('input[name="llStars"]:checked')?.value||5),text:text.slice(0,500),at:new Date().toISOString()});try{localStorage.setItem(REVIEW_KEY,JSON.stringify(rows.slice(-100)));$('llReviewStatus').textContent='Cảm ơn quý khách! Đánh giá đã được ghi nhận.';$('llReviewText').value='';$('llReviewName').value='';renderReviews();renderAdminReviews();}catch(err){$('llReviewStatus').textContent='Không lưu được đánh giá trên thiết bị này.';}});}}
+ function initReviews(){renderReviews();const reviewForm=$('llReviewForm');if(reviewForm&&!reviewForm.dataset.bound){reviewForm.dataset.bound='1';reviewForm.addEventListener('submit',e=>{e.preventDefault();if(!llCustomerUser){showStatus($('llAuthStatus'),'Vui lòng đăng nhập trước khi gửi đánh giá.','wait');$('llAuthGate')?.scrollIntoView({behavior:'smooth',block:'center'});return;}const text=$('llReviewText').value.trim();if(!text){$('llReviewText').focus();return;}const rows=loadReviews();const alias=ALIASES[Math.floor(Math.random()*ALIASES.length)];rows.push({id:'review-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),alias:alias,stars:Number(document.querySelector('input[name="llStars"]:checked')?.value||5),text:text.slice(0,500),at:new Date().toISOString()});try{localStorage.setItem(REVIEW_KEY,JSON.stringify(rows.slice(-100)));$('llReviewStatus').textContent='Cảm ơn quý khách! Đánh giá đã được ghi nhận.';$('llReviewText').value='';$('llReviewName').value='';renderReviews();renderAdminReviews();}catch(err){$('llReviewStatus').textContent='Không lưu được đánh giá trên thiết bị này.';}});}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initReviews,{once:true});else initReviews();
 })();
 </script>
