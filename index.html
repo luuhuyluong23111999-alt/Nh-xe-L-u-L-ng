@@ -123,6 +123,14 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 
 /* Chính sách bảo mật dạng mở rộng từng mục */
 .ll-policy-item{border:1px solid rgba(212,170,80,.35);border-radius:12px;margin:9px 0;background:rgba(255,255,255,.035);overflow:hidden}.ll-policy-item>summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:700;color:inherit;position:relative}.ll-policy-item>summary::-webkit-details-marker{display:none}.ll-policy-item>summary:after{content:"＋";float:right;color:#d9b45b;font-size:18px}.ll-policy-item[open]>summary:after{content:"−"}.ll-policy-content{padding:0 16px 15px;line-height:1.65}
+
+/* Khối số liệu minh họa với hiệu ứng đếm tăng */
+.ll-stats{padding:24px 14px;background:linear-gradient(120deg,#3d0710,#851629 52%,#3d0710);border-bottom:3px solid #e9c15c;color:#fff;}
+.ll-stats-inner{max-width:1050px;margin:auto}.ll-stats-heading{text-align:center;margin-bottom:17px}.ll-stats-heading span{display:block;color:#ffe6a0;font-size:11px;font-weight:900;letter-spacing:.18em}.ll-stats-heading b{display:block;font-size:clamp(18px,3vw,25px);margin:5px 0;color:#fff0c4}.ll-stats-heading small{display:block;color:#f2dce0;font-size:10px;opacity:.85}
+.ll-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.ll-stat{text-align:center;padding:16px 8px;border:1px solid #f4d57c66;border-radius:15px;background:linear-gradient(145deg,#ffffff18,#ffffff08);box-shadow:inset 0 1px #ffffff22,0 8px 22px #17030a33}.ll-stat strong{display:block;color:#ffdf7b;font-size:clamp(27px,5vw,40px);line-height:1.15;font-weight:950;text-shadow:0 0 16px #ffcf5555;font-variant-numeric:tabular-nums}.ll-stat strong i{font-style:normal;font-size:.65em;margin-left:2px}.ll-stat>span{display:block;margin-top:7px;color:#fff;font-size:12px;font-weight:750}
+@media(max-width:600px){.ll-stats{padding:18px 12px}.ll-stats-grid{grid-template-columns:repeat(2,1fr);gap:9px}.ll-stat{padding:13px 6px}}
+@media(prefers-reduced-motion:reduce){.ll-stat strong{ text-shadow:none }}
+
 </style>
 <style>
 
@@ -205,16 +213,12 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 #llCustomerList .adminrow{margin-top:8px;padding:12px;border-radius:10px;background:#fff}
 #llOpsDashboard{background:#fffdf7;border:1px solid #ead7aa}
 </style>
-<style id="ll-legal-support-style">
-.ll-legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
-.ll-legal-panel{padding:17px;border:1px solid rgba(215,173,91,.35);border-radius:14px;background:rgba(10,16,29,.55)}
-.ll-legal-panel h3{margin:0 0 12px;color:#e9c77f;font-size:17px}
-.ll-legal-panel dl{margin:0}.ll-legal-panel dl>div{display:grid;grid-template-columns:minmax(135px,.8fr) 1.2fr;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09)}
-.ll-legal-panel dt{color:#c9cbd2;font-size:13px}.ll-legal-panel dd{margin:0;color:#fff;font-size:13px;font-weight:650}.ll-legal-panel em,.ll-policy-links em{color:#f0c979;font-style:normal;font-weight:600}
-.ll-legal-panel p{font-size:14px;line-height:1.6}.ll-legal-note{color:#bfc3cc;font-size:12px!important;line-height:1.55}
-.ll-support-action{display:block;margin:9px 0;padding:11px 13px;border-radius:10px;background:rgba(213,170,88,.12);border:1px solid rgba(213,170,88,.35);color:#f6d58f;font-weight:750;text-decoration:none}
-.ll-policy-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:13px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#d7d8dc}
-@media(max-width:700px){.ll-legal-grid{grid-template-columns:1fr}.ll-legal-panel dl>div{grid-template-columns:1fr;gap:3px}}
+<style id="ll-admin-click-fix">
+#adminOpen{position:relative;z-index:30;pointer-events:auto;cursor:pointer}
+.admin-access{position:relative;z-index:40}
+#adminModal{z-index:10000;pointer-events:auto}
+#adminModal .modalbox{position:relative;z-index:10001;pointer-events:auto}
+#adminPanel{position:relative;z-index:2;scroll-margin-top:24px}
 </style>
 </head>
 <body>
@@ -253,6 +257,20 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 <canvas aria-hidden="true" id="tetFireworks"></canvas>
 <div aria-label="Lời chúc Tết 2027" class="tet-marquee"><span>🎆 CHÚC MỪNG NĂM MỚI 2027 ✦ XE GHÉP LƯU LƯƠNG ✦ AN KHANG THỊNH VƯỢNG ✦ VẠN DẶM BÌNH AN ✦ ĐỒNG HÀNH CÙNG BẠN TRÊN MỌI NẺO ĐƯỜNG 🧧</span></div>
 </section>
+
+<section aria-label="Thống kê hoạt động Nhà Xe Lưu Lương" id="llPublicStats">
+<div class="ll-public-stats-wrap">
+<div class="ll-public-stats-heading">📊 HOẠT ĐỘNG NHÀ XE LƯU LƯƠNG</div>
+
+<div class="ll-stats">
+<div class="ll-stat ll-stat-orders"><div aria-hidden="true" class="ll-stat-icon">🚘</div><div class="ll-stat-copy"><span>YÊU CẦU ĐẶT XE</span><b data-value="0" id="llStatOrders">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
+<div class="ll-stat ll-stat-clicks"><div aria-hidden="true" class="ll-stat-icon">🔗</div><div class="ll-stat-copy"><span>LƯỢT NHẤN LIÊN KẾT</span><b data-value="0" id="llStatClicks">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
+<div class="ll-stat ll-stat-done"><div aria-hidden="true" class="ll-stat-icon">🏆</div><div class="ll-stat-copy"><span>CHUYẾN HOÀN THÀNH</span><b data-value="0" id="llStatDone">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
+</div>
+<small>Mốc hiển thị minh họa; lượt đặt xe, nhấn liên kết và chuyến hoàn thành mới sẽ được cộng thêm khi website ghi nhận.</small>
+</div>
+</section>
+
 <main>
 <div class="grid"><section class="card" id="datxe">
 <div class="section-title"><b>01</b><div><h2>Thông tin đặt xe</h2><div class="sub" style="margin:0">Điền thông tin để gửi yêu cầu chuyến đi.</div></div></div>
@@ -323,11 +341,11 @@ footer{background:linear-gradient(100deg,#390610,#8a1423,#390610);border-top:4px
 <datalist id="provinces">
 <option value="Thái Bình"><option value="Hà Nội"><option value="Hải Phòng"><option value="Quảng Ninh">
 <option value="Bắc Ninh"><option value="Bắc Giang"><option value="Nam Định"><option value="Hà Nam"><option value="Hưng Yên">
-</option></option></option></option></option></option></option></option></option></datalist>
+</datalist>
 <div class="hint" id="legacyAddressStatus" style="margin:8px 0 14px">Đang tải danh mục địa chỉ hành chính tỉnh/thành miền Bắc theo địa giới cũ → quận/huyện → xã/phường… Cần kết nối Internet lần đầu.</div>
 <div class="modal" id="adminModal">
 <div class="modalbox">
-<div class="modalhead"><h2>Quản trị chuyến xe</h2><button class="x" id="adminClose">Đóng ✕</button></div>
+<div class="modalhead"><h2>Quản trị chuyến xe</h2><button class="x" id="adminClose" type="button" onclick="document.getElementById('adminModal').classList.remove('show')">Đóng ✕</button></div>
 <div id="adminLogin">
 <div class="notice">Đăng nhập quản trị Nhà Xe Lưu Lương. Chế độ hiện tại lưu dữ liệu trên thiết bị đang mở website; không đồng bộ giữa các máy.</div>
 <div class="field"><label for="adminEmail">Tài khoản quản trị</label><input autocomplete="username" id="adminEmail" placeholder="Nhập tài khoản Admin" type="text"/></div>
@@ -670,27 +688,39 @@ bookingPhoneInput.addEventListener('input',()=>{
  validateBookingPhone(false);
 });
 bookingPhoneInput.addEventListener('blur',()=>validateBookingPhone(false));
+let llBookingSubmitting=false,llBookingLockToken='';
 $('bookingForm').addEventListener('submit',async e=>{
  e.preventDefault();
- if(!validateBookingPhone(true)){bookingPhoneInput.reportValidity();return;}
+ if(llBookingSubmitting)return;
+ llBookingSubmitting=true;
+ const llSubmitButton=$('bookingForm').querySelector('button[type="submit"]');
+ if(llSubmitButton){llSubmitButton.disabled=true;llSubmitButton.dataset.originalText=llSubmitButton.textContent;llSubmitButton.textContent='ĐANG GỬI YÊU CẦU…';}
+ const llReleaseSubmit=()=>{llBookingSubmitting=false;if(llBookingLockToken){try{const lk=localStorage.getItem('ll_booking_submit_lock_v1');if(lk&&lk.startsWith(llBookingLockToken+'|'))localStorage.removeItem('ll_booking_submit_lock_v1');}catch(_){}}if(llSubmitButton){llSubmitButton.disabled=false;llSubmitButton.textContent=llSubmitButton.dataset.originalText||'GỬI YÊU CẦU ĐẶT XE';}};
+ if(!validateBookingPhone(true)){bookingPhoneInput.reportValidity();llReleaseSubmit();return;}
  // Kiểm tra toàn bộ trường bắt buộc lần cuối trước khi tạo/lưu đơn.
- if(!$('bookingForm').checkValidity()){$('bookingForm').reportValidity();return;}
+ if(!$('bookingForm').checkValidity()){$('bookingForm').reportValidity();llReleaseSubmit();return;}
  const phone=bookingPhoneInput.value;
- // Chống spam cục bộ trên cùng trình duyệt/thiết bị: nghỉ 30 giây,
- // tối đa 3 đơn trong cửa sổ 10 phút; đồng thời chặn đơn trùng nội dung.
- const antiKey='ll_booking_rate_limit_v2', nowMs=Date.now(), windowMs=10*60*1000, cooldownMs=30*1000, maxOrders=3;
+ // Chống spam cục bộ trên cùng trình duyệt/thiết bị: nghỉ 5 phút,
+ // tối đa 3 đơn/60 phút; đồng thời chặn gửi liên tiếp và đơn trùng.
+ const antiKey='ll_booking_rate_limit_v3', nowMs=Date.now(), windowMs=60*60*1000, cooldownMs=5*60*1000, maxOrders=3;
+ const lockKey='ll_booking_submit_lock_v1';
  try {
   let attempts=[];
-  try { attempts=JSON.parse(localStorage.getItem(antiKey)||'[]'); } catch(e) { attempts=[]; }
+  try { attempts=JSON.parse(localStorage.getItem(antiKey)||'[]'); if(!attempts.length)attempts=JSON.parse(localStorage.getItem('ll_booking_rate_limit_v2')||'[]'); } catch(e) { attempts=[]; }
   if(!Array.isArray(attempts)) attempts=[];
   attempts=attempts.map(Number).filter(ts=>Number.isFinite(ts)&&ts>nowMs-windowMs&&ts<=nowMs);
   const last=attempts.length?Math.max(...attempts):0;
-  if(last && nowMs-last<cooldownMs){showStatus($('formStatus'),'Bạn vừa gửi yêu cầu. Vui lòng chờ '+Math.ceil((cooldownMs-(nowMs-last))/1000)+' giây nữa.','err');return;}
-  if(attempts.length>=maxOrders){const wait=Math.max(1,Math.ceil((windowMs-(nowMs-Math.min(...attempts)))/60000));showStatus($('formStatus'),'Thiết bị đã đạt giới hạn 3 đơn trong 10 phút. Vui lòng thử lại sau khoảng '+wait+' phút.','err');return;}
+  if(last && nowMs-last<cooldownMs){showStatus($('formStatus'),'Bạn vừa gửi yêu cầu. Vui lòng chờ '+Math.ceil((cooldownMs-(nowMs-last))/1000)+' giây nữa.','err');llReleaseSubmit();return;}
+  if(attempts.length>=maxOrders){const wait=Math.max(1,Math.ceil((windowMs-(nowMs-Math.min(...attempts)))/60000));showStatus($('formStatus'),'Thiết bị đã đạt giới hạn 3 đơn trong 60 phút. Vui lòng thử lại sau khoảng '+wait+' phút.','err');llReleaseSubmit();return;}
   const recent=getBookings().find(x=>String(x.phone||'').replace(/\D/g,'')===phone.replace(/\D/g,'')&&x.date===$('date').value&&x.time===$('time').value&&Date.now()-Date.parse(x.created||0)<10*60000&&x.status!=='Đã hủy');
-  if(recent){showStatus($('formStatus'),'Yêu cầu tương tự đã được gửi gần đây. Mã chuyến: '+recent.code+'. Nhà xe sẽ liên hệ xác nhận.','err');return;}
+  if(recent){showStatus($('formStatus'),'Yêu cầu tương tự đã được gửi gần đây. Mã chuyến: '+recent.code+'. Nhà xe sẽ liên hệ xác nhận.','err');llReleaseSubmit();return;}
+  const existingLock=localStorage.getItem(lockKey);
+  if(existingLock){const lockParts=existingLock.split('|'),lockTime=Number(lockParts[1]||0);if(lockTime>nowMs-120000){showStatus($('formStatus'),'Thiết bị đang gửi một yêu cầu khác. Vui lòng chờ hoàn tất, không bấm gửi liên tục.','err');llReleaseSubmit();return;}}
+  llBookingLockToken='LL'+nowMs+Math.random().toString(36).slice(2,8);
+  localStorage.setItem(lockKey,llBookingLockToken+'|'+nowMs);
+  if(localStorage.getItem(lockKey).split('|')[0]!==llBookingLockToken){showStatus($('formStatus'),'Một yêu cầu khác vừa được gửi từ thiết bị này. Vui lòng chờ.','err');llReleaseSubmit();return;}
   attempts.push(nowMs); localStorage.setItem(antiKey,JSON.stringify(attempts));
- } catch(err) { /* Nếu trình duyệt chặn lưu trữ, các kiểm tra định dạng và trùng đơn vẫn hoạt động. */ }
+ } catch(err) { showStatus($('formStatus'),'Trình duyệt không lưu được trạng thái chống gửi lặp. Hãy bật bộ nhớ website rồi thử lại.','err');llReleaseSubmit();return; }
  const p=routePrice();
  const order={
   code:phone.replace(/\D/g,'').slice(-4),id:'LL-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),name:$('name').value.trim(),phone,
@@ -714,6 +744,8 @@ $('bookingForm').addEventListener('submit',async e=>{
   } catch(err) { cloudError=err.message||'Không lưu được cơ sở dữ liệu trực tuyến'; }
  } else { cloudError='Website chưa được cấu hình Firebase'; }
  arr.unshift(order);saveBookings(arr);
+ // Cộng lượt yêu cầu sau khi đơn đã được ghi nhận (cloud hoặc lưu cục bộ).
+ window.llBumpPublicStat?.('orders',1,cloudSaved);
  let telegramSent=false, telegramError='';
  try {
   if(!TELEGRAM_ENDPOINT.includes('YOUR-WORKER')) {
@@ -731,6 +763,7 @@ $('bookingForm').addEventListener('submit',async e=>{
  $('locationStatus').textContent='Bấm nút và cho phép trình duyệt truy cập vị trí. Tọa độ sẽ được gửi kèm đơn để tài xế mở trên Google Maps.';
  updatePrice();
  $('cancelCode').value=order.code;$('cancelPhone').value=order.phone;
+ llReleaseSubmit();
 });
 $('cancelForm').addEventListener('submit',async e=>{
  e.preventDefault();const code=$('cancelCode').value.trim().toUpperCase(),phone=$('cancelPhone').value.replace(/\s/g,'');
@@ -793,6 +826,12 @@ if ($('adminModal')) {
     if (e.target === $('adminModal')) $('adminModal').classList.remove('show');
   });
 }
+function llShowAdminDashboard(){
+ $('adminLogin').style.display='none';
+ $('adminPanel').style.display='block';
+ if($('adminModal'))$('adminModal').classList.remove('show');
+ setTimeout(()=>$('adminPanel')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
+}
 const _adminLoginBtn = $('adminLoginBtn') || {};
 _adminLoginBtn.onclick = async () => {
  const email=$('adminEmail').value.trim(),pass=$('adminPass').value;
@@ -801,17 +840,17 @@ _adminLoginBtn.onclick = async () => {
   // Tài khoản demo chạy độc lập, không cần Firebase. Chỉ phù hợp bản thử nghiệm/cục bộ.
   if(email.trim()==='admin' && pass==='LuuLuong@2027'){
    adminUser={local:true,uid:'local-admin'};
-   $('adminLogin').style.display='none';$('adminPanel').style.display='block';await renderAdmin();
+   llShowAdminDashboard();await renderAdmin();
   } else showStatus($('adminMsg'),'Sai tài khoản hoặc mật khẩu. Vui lòng thử lại.','err');
   return;
  }
  try {
   const cred=await fbAuth.signInWithEmailAndPassword(email,pass);adminUser=cred.user;
-  $('adminLogin').style.display='none';$('adminPanel').style.display='block';await renderAdmin();
+  llShowAdminDashboard();await renderAdmin();
  } catch(err){showStatus($('adminMsg'),'Đăng nhập không thành công: '+(err.message||'Kiểm tra email/mật khẩu.'),'err');}
 };
 async function renderAdmin(){
- renderAdminReviews();
+ if(window.llRenderAdminReviews) window.llRenderAdminReviews();
  const list=$('bookingList');list.innerHTML='<p class="sub">Đang tải lịch sử đơn…</p>';
  if(!firebaseConfigured && adminUser && adminUser.local){
   const orders=getBookings();$('bookingCount').textContent=orders.length+' đơn trên thiết bị này';list.innerHTML='';
@@ -822,7 +861,7 @@ async function renderAdmin(){
    const p=document.createElement('p');p.innerHTML=`<b>${esc(o.code)}</b> · ${esc(o.name)} · <b>${esc(o.phone)}</b><br>${esc(o.fromProvince)} ${esc(o.fromDistrict)} ${esc(o.fromCommune)} ${esc(o.fromAddress||'')} → ${esc(o.toProvince)} ${esc(o.toDistrict)} ${esc(o.toCommune)} ${esc(o.toAddress||'')}<br>${esc(o.date)} ${esc(o.time)} · ${esc(o.service)}<br>Giá: ${esc(o.price)}<br>Trạng thái: ${esc(o.status)}<br>Ghi chú: ${esc(o.note||'—')}`;div.appendChild(p);
    if(o.currentLat&&o.currentLng){const a=document.createElement('a');a.className='btn btn-gold';a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.currentLat+','+o.currentLng)}`;a.target='_blank';a.rel='noopener';a.textContent='Mở vị trí trên Google Maps';div.appendChild(a)}
    const status=document.createElement('select');['Đã tiếp nhận chuyến','Chờ lái xe nhận','Chờ báo giá','Đã xác nhận','Đang thực hiện','Hoàn thành','Đã hủy'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;if(o.status===v)op.selected=true;status.appendChild(op)});
-   status.onchange=()=>{const all=getBookings(),idx=all.findIndex(x=>x.id===o.id);if(idx>=0){all[idx].status=status.value;saveBookings(all);o.status=status.value}};div.appendChild(status);const cn=document.createElement('textarea');cn.placeholder='Ghi chú gửi khách hàng';cn.value=o.customerNote||'';cn.style.width='100%';cn.style.marginTop='8px';const cb=document.createElement('button');cb.type='button';cb.className='btn btn-gold';cb.textContent='LƯU GHI CHÚ CHO KHÁCH';cb.onclick=()=>{const all=getBookings(),idx=all.findIndex(x=>x.id===o.id);if(idx>=0){all[idx].customerNote=cn.value.trim();saveBookings(all);o.customerNote=cn.value.trim();cb.textContent='ĐÃ LƯU';}};div.appendChild(cn);div.appendChild(cb);list.appendChild(div);
+   status.onchange=()=>{const oldStatus=o.status,all=getBookings(),idx=all.findIndex(x=>x.id===o.id);if(idx>=0){all[idx].status=status.value;saveBookings(all);o.status=status.value;if(oldStatus!=='Hoàn thành'&&status.value==='Hoàn thành')window.llBumpPublicStat?.('done',1);else if(oldStatus==='Hoàn thành'&&status.value!=='Hoàn thành')window.llBumpPublicStat?.('done',-1)}};div.appendChild(status);const cn=document.createElement('textarea');cn.placeholder='Ghi chú gửi khách hàng';cn.value=o.customerNote||'';cn.style.width='100%';cn.style.marginTop='8px';const cb=document.createElement('button');cb.type='button';cb.className='btn btn-gold';cb.textContent='LƯU GHI CHÚ CHO KHÁCH';cb.onclick=()=>{const all=getBookings(),idx=all.findIndex(x=>x.id===o.id);if(idx>=0){all[idx].customerNote=cn.value.trim();saveBookings(all);o.customerNote=cn.value.trim();cb.textContent='ĐÃ LƯU';}};div.appendChild(cn);div.appendChild(cb);list.appendChild(div);
   });return;
  }
  if(!firebaseConfigured||!adminUser){$('bookingCount').textContent='Chưa kết nối';list.textContent='Chưa có kết nối Firebase/Admin.';return}
@@ -839,7 +878,7 @@ async function renderAdmin(){
    div.appendChild(p);
    if(o.currentLat&&o.currentLng){const a=document.createElement('a');a.className='btn btn-gold';a.href=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.currentLat+','+o.currentLng)}`;a.target='_blank';a.rel='noopener';a.textContent='📍 MỞ VỊ TRÍ KHÁCH TRÊN GOOGLE MAPS';a.style.margin='8px 0';div.appendChild(a);}
    const status=document.createElement('select');['Đã tiếp nhận chuyến','Chờ lái xe nhận','Chờ báo giá','Đã xác nhận','Đang thực hiện','Hoàn thành','Đã hủy'].forEach(v=>{const op=document.createElement('option');op.value=v;op.textContent=v;if(o.status===v)op.selected=true;status.appendChild(op)});
-   status.onchange=async()=>{status.disabled=true;try{await fbDb.collection('bookings').doc(o.code).update({status:status.value,statusUpdated:new Date().toISOString()});o.status=status.value;}catch(err){alert('Không cập nhật được trạng thái: '+(err.message||''));status.value=o.status;}finally{status.disabled=false;}};
+   status.onchange=async()=>{status.disabled=true;try{await fbDb.collection('bookings').doc(o.id||o.code).update({status:status.value,statusUpdated:new Date().toISOString()});const oldStatus=o.status;o.status=status.value;if(oldStatus!=='Hoàn thành'&&status.value==='Hoàn thành')window.llBumpPublicStat?.('done',1);else if(oldStatus==='Hoàn thành'&&status.value!=='Hoàn thành')window.llBumpPublicStat?.('done',-1);}catch(err){alert('Không cập nhật được trạng thái: '+(err.message||''));status.value=o.status;}finally{status.disabled=false;}};
    div.appendChild(status);const customerNote=document.createElement('textarea');customerNote.placeholder='Ghi chú gửi khách hàng (khách sẽ thấy khi tra cứu lịch sử)';customerNote.value=o.customerNote||'';customerNote.style.width='100%';customerNote.style.marginTop='8px';const saveCustomerNote=document.createElement('button');saveCustomerNote.type='button';saveCustomerNote.className='btn btn-gold';saveCustomerNote.textContent='LƯU GHI CHÚ CHO KHÁCH';saveCustomerNote.onclick=async()=>{saveCustomerNote.disabled=true;try{await fbDb.collection('bookings').doc(o.id||o.code).update({customerNote:customerNote.value.trim(),customerNoteUpdated:new Date().toISOString()});o.customerNote=customerNote.value.trim();saveCustomerNote.textContent='ĐÃ LƯU';}catch(err){alert('Không lưu được ghi chú: '+(err.message||''));}finally{saveCustomerNote.disabled=false;}};div.appendChild(customerNote);div.appendChild(saveCustomerNote);list.appendChild(div);
   });
  } catch(err){$('bookingCount').textContent='Lỗi tải đơn';list.textContent='Không tải được lịch sử. Kiểm tra Firestore Rules và quyền Admin: '+(err.message||'');}
@@ -1081,9 +1120,6 @@ document.addEventListener('change',e=>{if(e.target.closest('#bookingList')&&e.ta
     sendTelegram(lines.join("\n"));
   }, true);
 })();
-</script> // Phao chao mung khi vao trang; sau do chi kich hoat khi nguoi dung vuot.
- setTimeout(()=>{burst(w*.28,h*.28,1);burst(w*.72,h*.36,1);start()},450);
-})();
 </script>
 <style id="ll-premium-refresh">
 :root{--ll-wine:#4d0714;--ll-wine2:#7e1425;--ll-gold:#d6ad55;--ll-gold-light:#f7e5ad;--ll-cream:#fffaf0;--ll-ink:#2b1b1b;--ll-shadow:0 18px 48px rgba(65,8,20,.13)}
@@ -1263,33 +1299,27 @@ footer{padding:30px 16px;line-height:1.8}
  // Ghi nhận click liên kết thực tế (điện thoại, Zalo, Facebook và các liên kết ngoài).
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{const arr=JSON.parse(localStorage.getItem(CLICK_KEY)||'[]');arr.push({at:new Date().toISOString(),href:a.href});localStorage.setItem(CLICK_KEY,JSON.stringify(arr.slice(-5000)));}catch(err){}},true);
  function animateCount(el,target){if(!el)return;target=Math.max(0,Number(target)||0);const from=Number(el.dataset.value||0);if(from===target){el.textContent=target.toLocaleString('vi-VN');return}el.dataset.value=String(target);const start=performance.now(),duration=850;function frame(now){const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3),value=Math.round(from+(target-from)*ease);el.textContent=value.toLocaleString('vi-VN');if(t<1)requestAnimationFrame(frame);else{el.classList.remove('ll-count-pop');void el.offsetWidth;el.classList.add('ll-count-pop');}}requestAnimationFrame(frame);}
- function stats(){const orders=readOrders(),range=$('llStatsRange')?.value||'all',now=new Date();const start=new Date(now);if(range==='today')start.setHours(0,0,0,0);if(range==='7d')start.setDate(start.getDate()-7);if(range==='30d')start.setDate(start.getDate()-30);const inRange=o=>{const d=new Date(o.created||0);return range==='all'||(d>=start&&d<=now)};const filtered=orders.filter(inRange);let clicks=[];try{clicks=JSON.parse(localStorage.getItem(CLICK_KEY)||'[]')}catch(e){}const clickCount=clicks.filter(x=>range==='all'||(new Date(x.at)>=start&&new Date(x.at)<=now)).length;const completed=filtered.filter(o=>/hoàn thành|đã hoàn thành|thành công/i.test(o.status||'')).length;animateCount($('llStatOrders'),filtered.length);animateCount($('llStatClicks'),clickCount);animateCount($('llStatDone'),completed);}
- const range=$('llStatsRange');if(range)range.addEventListener('change',stats);stats();setInterval(stats,5000);
- // Đánh giá: chỉ công khai nhận xét do khách gửi; dùng tên hiển thị ảo.
+ window.llAnimateCount=animateCount;
+ function stats(){
+  // Hiển thị mốc minh họa; script thống kê phía cuối trang sẽ cộng lượt phát sinh mới.
+  if(window.llRefreshPublicStats) window.llRefreshPublicStats();
+  else {animateCount($('llStatOrders'),1286);animateCount($('llStatClicks'),3847);animateCount($('llStatDone'),1042);}
+ }
+ setTimeout(stats,0);
+ // Đánh giá khách hàng: dùng tên hiển thị ẩn danh, không tạo nhận xét mẫu.
  const REVIEW_KEY='ll_customer_reviews_v1', REVIEW_HIDE_KEY='ll_hidden_reviews_v1';
+ const ALIASES=['Ngọc Anh','Minh Tuấn','Thu Hà','Hoàng Nam','Lan Phương','Quang Huy','Thanh Tâm','Mai Chi','Đức Anh','Hải Yến'];
  function loadReviews(){try{const a=JSON.parse(localStorage.getItem(REVIEW_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
  function hiddenReviews(){try{return JSON.parse(localStorage.getItem(REVIEW_HIDE_KEY)||'[]')}catch(e){return []}}
- function allReviews(){return loadReviews().filter(r=>r && !r.demo && !String(r.id||'').startsWith('demo-'));}
- const REVIEW_ALIASES=['Ngọc Anh','Minh Tuấn','Thu Hà','Hoàng Nam','Mai Phương','Quang Huy','Thanh Tâm','Gia Bảo','Hải Yến','Đức Anh','Phương Linh','Tuấn Kiệt'];
- function reviewAlias(r){let h=0;for(const c of String(r.id||r.at||r.text||''))h=(h*31+c.charCodeAt(0))>>>0;return REVIEW_ALIASES[h%REVIEW_ALIASES.length];}
- function renderReviews(){const list=$('llReviewList');if(!list)return;const hidden=hiddenReviews();const rows=allReviews().filter(r=>!hidden.includes(r.id)).slice().reverse().slice(0,12);list.innerHTML='';if(!rows.length){list.innerHTML='<p>Chưa có đánh giá được công khai. Mời quý khách chia sẻ trải nghiệm!</p>';$('llReviewTickerText').textContent='⭐ NHÀ XE LƯU LƯƠNG · Mời quý khách đánh giá chuyến đi sau khi sử dụng dịch vụ!';return;}rows.forEach(r=>{const item=document.createElement('article');item.className='ll-review-item';const head=document.createElement('div');const name=document.createElement('b');name.textContent=reviewAlias(r);const stars=document.createElement('span');stars.className='ll-review-stars';stars.textContent='★'.repeat(Math.max(1,Math.min(5,Number(r.stars)||5)));head.append(name,stars);const body=document.createElement('p');body.textContent=r.text;const date=document.createElement('small');date.textContent=new Date(r.at).toLocaleDateString('vi-VN');item.append(head,body,date);list.append(item);});$('llReviewTickerText').textContent=rows.slice(0,5).map(r=>'⭐ '+reviewAlias(r)+' · '+r.stars+'/5 sao: '+r.text).join('　 ✦　 ');}
- function renderAdminReviews(){const box=$('llAdminReviewList');if(!box||!adminUser)return;const hidden=hiddenReviews();box.innerHTML='';allReviews().slice().reverse().forEach(r=>{const row=document.createElement('div');row.className='adminrow';const title=document.createElement('b');title.textContent=reviewAlias(r)+' · '+r.stars+'/5';const body=document.createElement('p');body.textContent=r.text;const btn=document.createElement('button');btn.className='btn btn-light';const isHidden=hidden.includes(r.id);btn.textContent=isHidden?'Hiện đánh giá':'Ẩn đánh giá';btn.onclick=()=>{const next=hiddenReviews().filter(x=>x!==r.id);if(!isHidden)next.push(r.id);localStorage.setItem(REVIEW_HIDE_KEY,JSON.stringify(next));renderAdminReviews();renderReviews();};row.append(title,body,btn);box.append(row);});if(!box.children.length)box.textContent='Chưa có đánh giá.';}
- const reviewForm=$('llReviewForm');if(reviewForm)reviewForm.addEventListener('submit',e=>{e.preventDefault();const text=$('llReviewText').value.trim();if(!text){$('llReviewText').focus();return;}const rows=allReviews();rows.push({id:'review-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),name:reviewAlias({id:'review-'+Date.now(),text}),stars:Number(document.querySelector('input[name="llStars"]:checked')?.value||5),text:text.slice(0,500),at:new Date().toISOString(),demo:false});try{localStorage.setItem(REVIEW_KEY,JSON.stringify(rows.slice(-100)));$('llReviewStatus').textContent='Cảm ơn quý khách! Đánh giá đã được ghi nhận.';$('llReviewText').value='';renderReviews();renderAdminReviews();}catch(err){$('llReviewStatus').textContent='Không lưu được đánh giá trên thiết bị này.';}});
- renderReviews();
+ function aliasFor(r,i){if(r.alias)return r.alias;return ALIASES[i%ALIASES.length]}
+ function renderReviews(){const list=$('llReviewList');if(!list)return;const ticker=$('llReviewTickerText');const hidden=hiddenReviews();const rows=loadReviews().filter(r=>!hidden.includes(r.id)).slice().reverse().slice(0,12);list.innerHTML='';if(!rows.length){list.innerHTML='<p>Chưa có đánh giá được công khai. Mời quý khách chia sẻ trải nghiệm!</p>';if(ticker)ticker.textContent='⭐ NHÀ XE LƯU LƯƠNG · Mời quý khách đánh giá chuyến đi sau khi sử dụng dịch vụ!';return;}rows.forEach((r,i)=>{const item=document.createElement('article');item.className='ll-review-item';const head=document.createElement('div');const name=document.createElement('b');name.textContent=aliasFor(r,i);const stars=document.createElement('span');stars.className='ll-review-stars';stars.textContent='★'.repeat(Math.max(1,Math.min(5,Number(r.stars)||5)));head.append(name,stars);const body=document.createElement('p');body.textContent=r.text;const date=document.createElement('small');date.textContent=r.at?new Date(r.at).toLocaleDateString('vi-VN'):'';item.append(head,body,date);list.append(item);});if(ticker)ticker.textContent=rows.slice(0,5).map((r,i)=>'⭐ '+aliasFor(r,i)+' · '+r.stars+'/5 sao: '+r.text).join('　 ✦　 ');}
+ function renderAdminReviews(){const box=$('llAdminReviewList');if(!box||!adminUser)return;const hidden=hiddenReviews();box.innerHTML='';loadReviews().slice().reverse().forEach((r,i)=>{const row=document.createElement('div');row.className='adminrow';const title=document.createElement('b');title.textContent=aliasFor(r,i)+' · '+r.stars+'/5';const body=document.createElement('p');body.textContent=r.text;const btn=document.createElement('button');btn.className='btn btn-light';const isHidden=hidden.includes(r.id);btn.textContent=isHidden?'Hiện đánh giá':'Ẩn đánh giá';btn.onclick=()=>{const next=hiddenReviews().filter(x=>x!==r.id);if(!isHidden)next.push(r.id);localStorage.setItem(REVIEW_HIDE_KEY,JSON.stringify(next));renderAdminReviews();renderReviews();};row.append(title,body,btn);box.append(row);});if(!box.children.length)box.textContent='Chưa có đánh giá.';}
+ window.llRenderAdminReviews=renderAdminReviews;
+ function initReviews(){renderReviews();const reviewForm=$('llReviewForm');if(reviewForm&&!reviewForm.dataset.bound){reviewForm.dataset.bound='1';reviewForm.addEventListener('submit',e=>{e.preventDefault();const text=$('llReviewText').value.trim();if(!text){$('llReviewText').focus();return;}const rows=loadReviews();const alias=ALIASES[Math.floor(Math.random()*ALIASES.length)];rows.push({id:'review-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),alias:alias,stars:Number(document.querySelector('input[name="llStars"]:checked')?.value||5),text:text.slice(0,500),at:new Date().toISOString()});try{localStorage.setItem(REVIEW_KEY,JSON.stringify(rows.slice(-100)));$('llReviewStatus').textContent='Cảm ơn quý khách! Đánh giá đã được ghi nhận.';$('llReviewText').value='';$('llReviewName').value='';renderReviews();renderAdminReviews();}catch(err){$('llReviewStatus').textContent='Không lưu được đánh giá trên thiết bị này.';}});}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initReviews,{once:true});else initReviews();
 })();
 </script>
-<section aria-label="Thống kê hoạt động Nhà Xe Lưu Lương" id="llPublicStats">
-<div class="ll-public-stats-wrap">
-<div class="ll-public-stats-heading">📊 HOẠT ĐỘNG NHÀ XE LƯU LƯƠNG</div>
-<div class="ll-stat-tools"><label for="llStatsRange">Thời gian:</label><select id="llStatsRange"><option value="today">Hôm nay</option><option value="7d">7 ngày</option><option value="30d">30 ngày</option><option selected="" value="all">Tổng cộng</option></select></div>
-<div class="ll-stats">
-<div class="ll-stat ll-stat-orders"><div aria-hidden="true" class="ll-stat-icon">🚘</div><div class="ll-stat-copy"><span>YÊU CẦU ĐẶT XE</span><b data-value="0" id="llStatOrders">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
-<div class="ll-stat ll-stat-clicks"><div aria-hidden="true" class="ll-stat-icon">🔗</div><div class="ll-stat-copy"><span>LƯỢT NHẤN LIÊN KẾT</span><b data-value="0" id="llStatClicks">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
-<div class="ll-stat ll-stat-done"><div aria-hidden="true" class="ll-stat-icon">🏆</div><div class="ll-stat-copy"><span>CHUYẾN HOÀN THÀNH</span><b data-value="0" id="llStatDone">0</b></div><i aria-hidden="true" class="ll-stat-spark"></i></div>
-</div>
-<small>Số liệu trên thiết bị hiện tại; cần kết nối máy chủ để đồng bộ giữa nhiều thiết bị.</small>
-</div>
-</section><section aria-label="Đánh giá chuyến đi" id="llReviews">
+<section aria-label="Đánh giá chuyến đi" id="llReviews">
 <div class="ll-reviews-wrap">
 <div class="ll-reviews-title">⭐ ĐÁNH GIÁ CHUYẾN ĐI</div>
 <p class="ll-reviews-intro">Nhà xe rất mong nhận được góp ý chân thực để phục vụ quý khách tốt hơn.</p>
@@ -1308,22 +1338,28 @@ footer{padding:30px 16px;line-height:1.8}
 </form>
 <div aria-live="polite" class="ll-review-list" id="llReviewList"><p>Chưa có đánh giá. Mời quý khách chia sẻ trải nghiệm đầu tiên!</p></div>
 </div>
-</section><div aria-label="Thông báo đánh giá" id="llReviewTicker"><span id="llReviewTickerText">⭐ NHÀ XE LƯU LƯƠNG · Mời quý khách đánh giá chuyến đi sau khi sử dụng dịch vụ!</span></div><section class="card ll-legal-support" id="phaply" style="margin-top:18px">
-<div class="section-title"><b>06</b><div><h2>Hồ sơ pháp lý</h2><div class="sub" style="margin:0">Thông tin pháp lý và giấy tờ của Nhà Xe Lưu Lương.</div></div></div>
-<div class="ll-legal-grid">
-<div class="ll-legal-panel">
-<h3>📄 Hồ sơ pháp lý</h3>
-<dl>
-<div><dt>Tên đơn vị kinh doanh</dt><dd>Nhà Xe Lưu Lương – Dịch Vụ Xe 5.0</dd></div>
-<div><dt>Chủ thể kinh doanh / người đại diện</dt><dd><em>Chưa cập nhật – cần xác nhận thông tin</em></dd></div>
-<div><dt>Mã số thuế</dt><dd><em>Chưa cập nhật</em></dd></div>
-<div><dt>Địa chỉ đăng ký kinh doanh</dt><dd><em>Chưa cập nhật</em></dd></div>
-<div><dt>Giấy phép / hồ sơ kinh doanh vận tải</dt><dd><em>Chưa tải lên</em></dd></div>
-</dl>
-<p class="ll-legal-note">Các mục chưa cập nhật sẽ chỉ hiển thị trạng thái chờ bổ sung, không được hiểu là nhà xe đã công bố hoặc xác minh giấy tờ.</p>
+</section><div aria-label="Thông báo đánh giá" id="llReviewTicker"><span id="llReviewTickerText">⭐ NHÀ XE LƯU LƯƠNG · Mời quý khách đánh giá chuyến đi sau khi sử dụng dịch vụ!</span></div><section class="card ll-privacy-compact" id="llPrivacy" aria-label="Chính sách bảo mật">
+<style>
+.ll-privacy-compact{padding:12px 15px!important;margin:12px auto!important;max-width:1050px}
+.ll-privacy-compact .section-title{margin:0!important;gap:8px}
+.ll-privacy-compact .section-title b{width:27px;height:27px;font-size:12px}
+.ll-privacy-compact .section-title h2{font-size:16px;margin:0}
+.ll-privacy-compact .sub{font-size:11px;margin:2px 0 0!important}
+.ll-privacy-compact details{margin-top:8px;border-top:1px solid #ead9b5;padding-top:7px}
+.ll-privacy-compact summary{font-size:12px;font-weight:750;cursor:pointer;color:#79531b}
+.ll-privacy-compact .ll-policy-content{font-size:11px;line-height:1.5;padding:7px 0 2px;color:#554638}
+</style>
+<div class="section-title"><b>06</b><div><h2>Chính sách bảo mật</h2><div class="sub">Tóm tắt cách Nhà Xe Lưu Lương sử dụng thông tin đặt xe.</div></div></div>
+<details class="ll-policy-item">
+<summary>Xem nội dung chính sách</summary>
+<div class="ll-policy-content">
+<p>Website sử dụng thông tin khách cung cấp (họ tên, số điện thoại, điểm đón/trả, thời gian và yêu cầu chuyến đi) để tiếp nhận, xác nhận và điều phối dịch vụ.</p>
+<p>Thông tin cần thiết chỉ được chia sẻ với tài xế hoặc nhân sự trực tiếp phục vụ chuyến đi. Website có thể lưu một số dữ liệu trên bộ nhớ trình duyệt; xóa dữ liệu trình duyệt có thể làm mất dữ liệu lưu cục bộ.</p>
+<p>Khách hàng có thể liên hệ Nhà Xe Lưu Lương qua hotline <b>0399 679 926</b> để yêu cầu kiểm tra, chỉnh sửa hoặc xóa thông tin trong phạm vi áp dụng.</p>
+<p><b>Lưu ý:</b> Không nhập mật khẩu, mã OTP hoặc thông tin thanh toán nhạy cảm vào biểu mẫu công khai.</p>
 </div>
-</div>
-</section><section class="card ll-legal-support" id="llPrivacy" style="margin-top:18px"><div class="section-title"><b>07</b><div><h2>Chính sách bảo mật</h2><div class="sub" style="margin:0">Chọn từng nội dung để xem chi tiết chính sách bảo mật.</div></div></div><details class="ll-policy-item"><summary>1. Phạm vi áp dụng:</summary><div class="ll-policy-content">Chính sách này áp dụng cho thông tin khách hàng cung cấp khi gửi yêu cầu đặt xe, tra cứu chuyến, đánh giá dịch vụ hoặc liên hệ với Nhà Xe Lưu Lương.</div></details><details class="ll-policy-item"><summary>2. Thông tin có thể được thu thập:</summary><div class="ll-policy-content">Họ tên, số điện thoại, địa điểm đón/trả, thời gian đi, nội dung yêu cầu và thông tin chuyến xe. Vị trí GPS chỉ được truy cập khi người dùng chủ động cho phép trên thiết bị.</div></details><details class="ll-policy-item"><summary>3. Mục đích sử dụng:</summary><div class="ll-policy-content">Tiếp nhận và xác nhận đặt xe; liên hệ để điều phối chuyến; hỗ trợ thay đổi/hủy chuyến; xử lý phản ánh; quản lý lịch sử chuyến và cải thiện chất lượng dịch vụ.</div></details><details class="ll-policy-item"><summary>4. Chia sẻ thông tin:</summary><div class="ll-policy-content">Thông tin cần thiết có thể được chia sẻ với tài xế hoặc nhân sự điều phối trực tiếp phục vụ chuyến đi. Nhà xe không chủ động bán hoặc trao đổi dữ liệu cá nhân của khách hàng cho bên khác vì mục đích quảng cáo.</div></details><details class="ll-policy-item"><summary>5. Lưu trữ và bảo vệ:</summary><div class="ll-policy-content">Dữ liệu có thể được lưu trên trình duyệt của thiết bị đang sử dụng. Khi hệ thống máy chủ/Firebase được cấu hình, dữ liệu có thể được đồng bộ để phục vụ vận hành. Không gửi mật khẩu, mã OTP hoặc thông tin thanh toán nhạy cảm qua biểu mẫu đánh giá hay nội dung công khai.</div></details><details class="ll-policy-item"><summary>6. Quyền của khách hàng:</summary><div class="ll-policy-content">Khách hàng có thể yêu cầu kiểm tra, chỉnh sửa hoặc đề nghị xóa thông tin cá nhân trong phạm vi pháp luật cho phép bằng cách liên hệ Nhà Xe Lưu Lương qua số điện thoại công bố trên website.</div></details><details class="ll-policy-item"><summary>7. Cookie và bộ nhớ trình duyệt:</summary><div class="ll-policy-content">Website có thể sử dụng bộ nhớ cục bộ (localStorage) để ghi nhớ đơn đặt xe, lịch sử tra cứu, đánh giá và thống kê trên thiết bị. Xóa dữ liệu trình duyệt có thể làm mất dữ liệu đang lưu cục bộ.</div></details><details class="ll-policy-item"><summary>8. Thay đổi chính sách:</summary><div class="ll-policy-content">Nội dung có thể được cập nhật khi quy trình vận hành hoặc yêu cầu pháp luật thay đổi. Phiên bản đang hiển thị trên website là phiên bản được áp dụng tại thời điểm khách hàng truy cập.</div></details><details class="ll-policy-item"><summary>Lưu ý và phạm vi áp dụng</summary><div class="ll-policy-content">Lưu ý: Đây là nội dung chính sách dự thảo theo cách thức hoạt động hiện tại của website; chủ thể kinh doanh cần rà soát và hoàn thiện thông tin pháp lý, thời hạn lưu trữ và quy trình xử lý dữ liệu trước khi công bố chính thức.</div></details></section><footer><b>NHÀ XE LƯU LƯƠNG</b><br/>DỊCH VỤ XE 5.0<br/>Hotline &amp; Zalo: 0399 679 926</footer><div class="admin-access"><button id="adminOpen" type="button">Khu vực quản trị</button></div><div id="adminPanel" style="display:none">
+</details>
+</section><footer><b>NHÀ XE LƯU LƯƠNG</b><br/>DỊCH VỤ XE 5.0<br/>Hotline &amp; Zalo: 0399 679 926</footer><div class="admin-access"><button id="adminOpen" type="button" onclick="document.getElementById('adminModal').classList.add('show')">Khu vực quản trị</button></div><div id="adminPanel" style="display:none">
 <div class="notice">Lịch sử đơn trên thiết bị này. Đơn đặt từ thiết bị khác sẽ không tự đồng bộ khi chưa có máy chủ.</div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
 <b id="bookingCount">Đang tải đơn…</b><button class="btn btn-light" id="adminLogout">Đăng xuất</button>
@@ -1345,7 +1381,7 @@ footer{padding:30px 16px;line-height:1.8}
 </section>
 <hr style="margin:22px 0;border:0;border-top:1px solid #e5eaf0"/>
 <h3>Quản lý đánh giá khách hàng</h3>
-<p class="sub">Admin có thể ẩn hoặc hiện đánh giá. Đánh giá mẫu luôn được ghi nhãn minh họa.</p>
+<p class="sub">Admin có thể ẩn hoặc hiện đánh giá khách hàng. Tên hiển thị được ẩn danh.</p>
 <div id="llAdminReviewList"></div>
 <script>
 (function () {
@@ -1478,5 +1514,43 @@ footer{padding:30px 16px;line-height:1.8}
   }, true);
 })();
 </script>
-</div></body>
+</div>
+<script id="ll-live-stats-and-clicks">
+(()=>{
+ const BASE={orders:1286,clicks:3847,done:1042};
+ const KEY='ll_live_stats_local_v1';
+ const FIELDS={orders:'llStatOrders',clicks:'llStatClicks',done:'llStatDone'};
+ const readLocal=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return {orders:Number(v.orders)||0,clicks:Number(v.clicks)||0,done:Number(v.done)||0};}catch(_){return {orders:0,clicks:0,done:0};}};
+ const writeLocal=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));}catch(_){}};
+ const draw=v=>Object.keys(BASE).forEach(k=>{const el=document.getElementById(FIELDS[k]);if(el&&typeof window.llAnimateCount==='function')window.llAnimateCount(el,BASE[k]+(Number(v[k])||0));else if(el)el.textContent=(BASE[k]+(Number(v[k])||0)).toLocaleString('vi-VN');});
+ let cloud={orders:0,clicks:0,done:0},cloudReady=false;
+ function refresh(){const local=readLocal();draw({orders:Math.max(local.orders,cloud.orders),clicks:Math.max(local.clicks,cloud.clicks),done:Math.max(local.done,cloud.done)});}
+ window.llRefreshPublicStats=refresh;
+ window.llBumpPublicStat=async(field,amount=1,syncCloud=true)=>{
+  if(!Object.prototype.hasOwnProperty.call(BASE,field))return;
+  const local=readLocal();local[field]=Math.max(0,(Number(local[field])||0)+Number(amount||0));writeLocal(local);refresh();
+  try{
+   if(syncCloud&&window.firebase&&window.firebase.firestore&&typeof firebaseConfigured!=='undefined'&&firebaseConfigured&&typeof fbDb!=='undefined'&&fbDb){
+    const ref=fbDb.collection('publicStats').doc('summary');
+    const inc=firebase.firestore.FieldValue.increment(Number(amount||0));
+    await ref.set({[field]:inc,updatedAt:new Date().toISOString()},{merge:true});
+   }
+  }catch(err){console.warn('Không đồng bộ được bộ đếm công khai; đã giữ bộ đếm trên thiết bị này.',err&&err.message||err);}
+ };
+ try{
+  if(typeof firebaseConfigured!=='undefined'&&firebaseConfigured&&typeof fbDb!=='undefined'&&fbDb){
+   fbDb.collection('publicStats').doc('summary').onSnapshot(snap=>{if(snap.exists){const d=snap.data()||{};cloud={orders:Number(d.orders)||0,clicks:Number(d.clicks)||0,done:Number(d.done)||0};cloudReady=true;refresh();}},err=>console.warn('Không đọc được thống kê đồng bộ:',err.message||err));
+  }
+ }catch(err){console.warn('Thống kê đồng bộ chưa sẵn sàng:',err.message||err);}
+ // Count taps on phone, Zalo, Facebook and other external/contact links only.
+ document.addEventListener('click',ev=>{
+  const a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+  const href=(a.getAttribute('href')||'').trim();
+  if(/^https?:\/\//i.test(href)||/^(tel:|mailto:)/i.test(href))window.llBumpPublicStat('clicks',1);
+ },true);
+ refresh();
+})();
+</script>
+
+</body>
 </html>
