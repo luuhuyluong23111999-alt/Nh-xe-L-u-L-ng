@@ -255,18 +255,32 @@ body.ll-customer-authenticated #llCustomerSession{display:block}
 @media(max-width:600px){#llAuthGate{margin:18px auto;padding:18px 15px;border-radius:19px}#llAuthGate:before{font-size:27px;right:12px}#llAuthGate .ll-auth-actions{flex-direction:column}}
 </style>
 <style id="ll-full-site-auth-lock">
-/* Khóa vị trí cuộn để trình duyệt không neo màn hình vào khu vực đặt xe sau khi mở khóa. */
+/* Khung xác thực là lớp phủ cố định, không nằm trong luồng trang nên không thể đẩy/neo xuống form đặt xe. */
 html { scroll-behavior:auto !important; }
-/* Chỉ hiển thị khu vực đăng nhập khi chưa xác thực; mở toàn bộ website sau đăng nhập. */
+body:not(.ll-customer-authenticated) { overflow:hidden !important; }
 body:not(.ll-customer-authenticated) > :not(#llAuthGate) { display:none !important; }
 body:not(.ll-customer-authenticated) > #llAuthGate {
-  display:block !important;
-  position:relative;
-  z-index:999999;
-  width:min(900px,calc(100% - 28px));
-  margin:clamp(28px,8vh,90px) auto 24px;
+  display:flex !important; position:fixed !important; inset:0 !important; z-index:2147483000 !important;
+  box-sizing:border-box; width:100% !important; height:100vh; height:100dvh; max-width:none !important;
+  margin:0 !important; padding:24px 14px !important; overflow-y:auto !important;
+  flex-direction:column; justify-content:center; align-items:center;
+  border:0 !important; border-radius:0 !important;
+  background:radial-gradient(circle at 50% 20%,#7d142244,transparent 55%),linear-gradient(145deg,#30040b,#170207 70%,#3b0812);
+  box-shadow:none !important;
 }
+body:not(.ll-customer-authenticated) > #llAuthGate > * { width:min(620px,100%); box-sizing:border-box; }
+body:not(.ll-customer-authenticated) > #llAuthGate > h2,
+body:not(.ll-customer-authenticated) > #llAuthGate > .ll-auth-note,
+body:not(.ll-customer-authenticated) > #llAuthGate > #llAuthForms,
+body:not(.ll-customer-authenticated) > #llAuthGate > #llCustomerSession {
+  background:linear-gradient(145deg,#fffdf6,#fff1d5); padding-left:18px; padding-right:18px;
+}
+body:not(.ll-customer-authenticated) > #llAuthGate > h2 { margin:0; padding-top:24px; border-radius:20px 20px 0 0; }
+body:not(.ll-customer-authenticated) > #llAuthGate > .ll-auth-note { margin:0; padding-top:8px; }
+body:not(.ll-customer-authenticated) > #llAuthGate > #llAuthForms { padding-bottom:12px; border-radius:0 0 20px 20px; }
+#llAuthGate [hidden] { display:none !important; }
 body.ll-customer-authenticated > #llAuthGate { display:none !important; }
+body.ll-customer-authenticated { overflow:auto !important; }
 </style>
 </head>
 <body>
@@ -460,8 +474,8 @@ function llAuthError(err){const msg=(err&&err.code==='auth/operation-not-allowed
 function llRequireCustomerAuth(){if(llCustomerUser)return true;showStatus($('formStatus'),'Vui lòng đăng nhập hoặc đăng ký trước khi đặt xe.','wait');$('llAuthGate')?.scrollIntoView({behavior:'smooth',block:'center'});return false;}
 function llInitCustomerAuth(){
  if(!firebaseConfigured||!fbAuth){llSetCustomerAuth(null);showStatus($('llAuthStatus'),'Firebase chưa sẵn sàng. Cần cấu hình Firebase Authentication để bật đăng nhập/đăng ký.','err');return;}
- $('llShowLogin')?.addEventListener('click',()=>{$('llLoginPane').hidden=false;$('llRegisterPane').hidden=true;$('llShowLogin').classList.add('active');$('llShowRegister').classList.remove('active');});
- $('llShowRegister')?.addEventListener('click',()=>{$('llLoginPane').hidden=true;$('llRegisterPane').hidden=false;$('llShowRegister').classList.add('active');$('llShowLogin').classList.remove('active');});
+ $('llShowLogin')?.addEventListener('click',e=>{e.preventDefault();$('llLoginPane').hidden=false;$('llRegisterPane').hidden=true;$('llShowLogin').classList.add('active');$('llShowRegister').classList.remove('active');window.scrollTo({top:0,left:0,behavior:'auto'});});
+ $('llShowRegister')?.addEventListener('click',e=>{e.preventDefault();$('llLoginPane').hidden=true;$('llRegisterPane').hidden=false;$('llShowRegister').classList.add('active');$('llShowLogin').classList.remove('active');window.scrollTo({top:0,left:0,behavior:'auto'});});
  $('llLoginBtn')?.addEventListener('click',async()=>{try{await fbAuth.signInWithEmailAndPassword($('llLoginEmail').value.trim(),$('llLoginPass').value);}catch(e){llAuthError(e);}});
  $('llForgotPasswordBtn')?.addEventListener('click',async()=>{const email=$('llLoginEmail').value.trim();if(!email){showStatus($('llAuthStatus'),'Vui lòng nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu.','wait');$('llLoginEmail').focus();return;}try{await fbAuth.sendPasswordResetEmail(email);showStatus($('llAuthStatus'),'Đã gửi email đặt lại mật khẩu. Vui lòng kiểm tra hộp thư đến và thư mục Spam.','ok');}catch(e){llAuthError(e);}});
  $('llRegisterBtn')?.addEventListener('click',async()=>{const name=$('llRegisterName').value.trim(),email=$('llRegisterEmail').value.trim(),pass=$('llRegisterPass').value;if(!name){showStatus($('llAuthStatus'),'Vui lòng nhập họ tên.','err');return;}if(pass.length<6){showStatus($('llAuthStatus'),'Mật khẩu cần ít nhất 6 ký tự.','err');return;}try{const c=await fbAuth.createUserWithEmailAndPassword(email,pass);await c.user.updateProfile({displayName:name});llSetCustomerAuth(c.user);showStatus($('llAuthStatus'),'Tạo tài khoản thành công.','ok');}catch(e){llAuthError(e);}});
