@@ -272,6 +272,26 @@ body:not(.ll-customer-authenticated) > #llAuthGate > * { width:min(620px,100%); 
 body:not(.ll-customer-authenticated) > #llAuthGate > h2,
 body:not(.ll-customer-authenticated) > #llAuthGate > .ll-auth-note,
 body:not(.ll-customer-authenticated) > #llAuthGate > #llAuthForms,
+<div style="margin: 14px 0; text-align: center;">
+  <div style="font-size: 12px; color: #705d43; margin-bottom: 8px; font-weight: 700;">— HOẶC ĐĂNG NHẬP NHANH —</div>
+  <!-- Thay YOUR_GOOGLE_CLIENT_ID bằng Client ID thật của bạn -->
+  <div id="g_id_onload"
+       data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+       data-context="signin"
+       data-ux_mode="popup"
+       data-callback="handleGoogleLogin"
+       data-auto_prompt="false">
+  </div>
+  <div class="g_id_signin"
+       data-type="standard"
+       data-shape="pill"
+       data-theme="filled_blue"
+       data-text="signin_with"
+       data-size="large"
+       data-logo_alignment="left"
+       data-width="280">
+  </div>
+</div>
 body:not(.ll-customer-authenticated) > #llAuthGate > #llCustomerSession {
   background:linear-gradient(145deg,#fffdf6,#fff1d5); padding-left:18px; padding-right:18px;
 }
@@ -282,6 +302,7 @@ body:not(.ll-customer-authenticated) > #llAuthGate > #llAuthForms { padding-bott
 body.ll-customer-authenticated > #llAuthGate { display:none !important; }
 body.ll-customer-authenticated { overflow:auto !important; }
 </style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 <div aria-label="Thông báo đơn đặt xe mới" id="llLiveTicker"><span class="ll-track" id="llTickerText">🚗 NHÀ XE LƯU LƯƠNG · Chưa có đơn đặt xe mới.</span></div>
@@ -1668,6 +1689,90 @@ footer{padding:30px 16px;line-height:1.8}
  refresh();
 })();
 </script>
+<div style="margin: 14px 0; text-align: center;">
+  <div style="font-size: 12px; color: #705d43; margin-bottom: 8px; font-weight: 700;">— HOẶC ĐĂNG NHẬP NHANH —</div>
+  <!-- Thay YOUR_GOOGLE_CLIENT_ID bằng Client ID thật của bạn -->
+  <div id="g_id_onload"
+       data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+       data-context="signin"
+       data-ux_mode="popup"
+       data-callback="handleGoogleLogin"
+       data-auto_prompt="false">
+  </div>
+  <div class="g_id_signin"
+       data-type="standard"
+       data-shape="pill"
+       data-theme="filled_blue"
+       data-text="signin_with"
+       data-size="large"
+       data-logo_alignment="left"
+       data-width="280">
+  </div>
+</div>
+Verification: Nút Đăng nhập bằng Google màu xanh xuất hiện rõ ràng trong khung đăng nhập của trang web.4.Thêm mã JavaScript xử lý đăng nhập và mở khóa trang:2 phút.Dán đoạn mã <script> này ngay trước thẻ đóng </body> ở cuối file HTML. Đoạn mã này sẽ giải mã thông tin tài khoản Google, lưu phiên đăng nhập và tự động thêm class ll-customer-authenticated vào thẻ <body> để mở khóa toàn bộ trang web:HTML<script>
+  // Hàm giải mã JWT Token trả về từ Google (hỗ trợ tiếng Việt có dấu)
+  function parseGoogleJwt(token) {
+    const base64Url = token.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const jsonPayload = decodeURIComponent(
+      atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')
+    );
+    return JSON.parse(jsonPayload);
+  }
 
+  // Hàm callback được Google gọi khi đăng nhập thành công
+  function handleGoogleLogin(response) {
+    try {
+      const user = parseGoogleJwt(response.credential);
+      // Lưu thông tin người dùng vào localStorage
+      localStorage.setItem('ll_google_user', JSON.stringify({
+        name: user.name,
+        email: user.email,
+        picture: user.picture,
+        token: response.credential
+      }));
+
+      // Mở khóa giao diện (theo CSS body.ll-customer-authenticated trong file của bạn)
+      document.body.classList.add('ll-customer-authenticated');
+
+      // Hiển thị thông tin phiên đăng nhập nếu có thẻ #llCustomerSession
+      const sessionBox = document.getElementById('llCustomerSession');
+      if (sessionBox) {
+        sessionBox.innerHTML = `
+          Xin chào <b>${user.name}</b> (${user.email})
+          <button type="button" onclick="logoutGoogle()" style="margin-left:10px;cursor:pointer;">Đăng xuất</button>
+        `;
+      }
+    } catch (err) {
+      console.error('Lỗi xử lý đăng nhập Google:', err);
+      alert('Đăng nhập Google không thành công, vui lòng thử lại.');
+    }
+  }
+
+  // Hàm đăng xuất
+  function logoutGoogle() {
+    localStorage.removeItem('ll_google_user');
+    document.body.classList.remove('ll-customer-authenticated');
+    if (window.google && google.accounts && google.accounts.id) {
+      google.accounts.id.disableAutoSelect();
+    }
+  }
+
+  // Tự động khôi phục phiên đăng nhập khi khách tải lại trang
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('ll_google_user');
+    if (saved) {
+      const user = JSON.parse(saved);
+      document.body.classList.add('ll-customer-authenticated');
+      const sessionBox = document.getElementById('llCustomerSession');
+      if (sessionBox) {
+        sessionBox.innerHTML = `
+          Xin chào <b>${user.name}</b> (${user.email})
+          <button type="button" onclick="logoutGoogle()" style="margin-left:10px;cursor:pointer;">Đăng xuất</button>
+        `;
+      }
+    }
+  });
+</script>
 </body>
 </html>
